@@ -8,19 +8,59 @@ execute:
   error: false
 ---
 
-### Flow Cytometry Pipeline Schematic
+
+
+### Panel A: Flow Cytometry Pipeline Schematic
 
 ```{r figureS3_flow_cytometry_pipeline_schematic}
-#| fig-cap: "Supplementary Figure 3"
+#| fig-cap: "Supplementary Figure 3a. Flow cytometry workflow, including the confirmed monocyte parent gate."
 
-figureS3 <- here::here(
+source(here::here("scripts", "flow", "plot_workflow.R"))
+
+figureS3a <- here::here(
   "fig_s3_files",
-  "figure_S03_flow_cytometry_pipeline_schematic.png"
+  "figure_S03a_flow_cytometry_pipeline_schematic.png"
 )
+dir.create(dirname(figureS3a), recursive = TRUE, showWarnings = FALSE)
+ragg::agg_png(figureS3a, width = 8.5, height = 11, units = "in", res = 300,
+              background = "white")
+plot_flow_workflow()
+invisible(dev.off())
 
-knitr::include_graphics(figureS3)
+grDevices::cairo_pdf(sub("\\.png$", ".pdf", figureS3a), width = 8.5, height = 11,
+                    family = "Arial")
+plot_flow_workflow()
+invisible(dev.off())
+
+knitr::include_graphics(figureS3a)
 ```
+
+### Panel B: Representative Upstream and Parent Gating
+
+Clifford Rostomily supplied this revised representative figure on November 4, 2026,
+following Naeha's November 3 layout instructions.
+The sequence shows debris exclusion, singlet discrimination, live-cell selection,
+and parent gates for the T-cell, B-cell, DC/NK and monocyte panels.
+Following live-cell selection, monocytes were gated as CD3−CD19− (Dump−),
+followed by HLA-DR+ and CD14+ or CD16+. The Dump markers are supported by the
+original gating script and monocyte-panel antibody record.
+The complete three-row montage occupies Supplementary Figure 3b, without
+internal A–L labels or duplicated text-only workflow blocks. Doublet removal
+used 3 SD; Cliff confirmed that the illustrated 27.6% debris retention was typical.
+
+```{r figureS3b_representative_upstream_gating}
+#| fig-cap: "Supplementary Figure 3b. Representative preprocessing and manually reviewed parent gates."
+
+knitr::include_graphics(here::here(
+  "fig_s3_files", "figure_S03b_representative_upstream_gating.png"
+))
+```
+
+[Original PDF of panel b](fig_s3_files/figure_S03b_representative_upstream_gating.pdf).
+The event-level flow data and original preprocessing workflow remain in
+`Flow_Data_and_Preprocessing.zip` at the companion Zenodo data record.
 
 ```{r session_info}
 sessionInfo()
 ```
+
