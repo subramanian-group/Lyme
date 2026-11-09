@@ -131,7 +131,9 @@ DESeq_wrapper = function(sub){
       rownames(cluster_metadata) <- cluster_metadata$sample_id
       # Subset the counts
       counts <- pb[[clusters[i]]]
-      cluster_counts <- data.frame(counts[, which(colnames(counts) %in% rownames(cluster_metadata))])
+      # Keep sample IDs unchanged and in exactly the metadata order.
+      cluster_counts <- as.matrix(counts[, rownames(cluster_metadata), drop = FALSE])
+      stopifnot(identical(colnames(cluster_counts), rownames(cluster_metadata)))
       dds <- DESeqDataSetFromMatrix(cluster_counts,
                                     colData = cluster_metadata,
                                     design = ~ id + condition) ##NOTE the id + condition this is the big change
