@@ -20,3 +20,7 @@ figureS6 <- here::here(
 
 knitr::include_graphics(figureS6)
 ```
+
+```{r session_info}
+sessionInfo()
+```
