@@ -1,4 +1,4 @@
-# Multiomics Reveals Compartmentalized Immune Responses and Tissue-Vascular Signatures in Lyme Disease
+# Compartmentalized Immune Responses and Tissue-Vascular Signatures in Lyme Disease
 
 Preprint: [bioRxiv](https://www.biorxiv.org/content/10.1101/2025.05.27.656061v1)  
 Latest data release: [Zenodo](https://doi.org/10.5281/zenodo.15395686) (concept DOI)
@@ -169,4 +169,4 @@ The code in this repository is licensed under the [MIT License](LICENSE). The ac
 
 ## Citation
 
-Rostomily C et al. Multiomics reveals compartmentalized immune responses and tissue-vascular signatures in Lyme disease. bioRxiv. 2025. https://doi.org/10.1101/2025.05.27.656061
+Rostomily C et al. Compartmentalized Immune Responses and Tissue-Vascular Signatures in Lyme Disease. bioRxiv. 2025. https://doi.org/10.1101/2025.05.27.656061
