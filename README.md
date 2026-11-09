@@ -33,10 +33,10 @@ The assets are allocated as follows:
   - Supporting analysis pipelines are organized in the `scripts/` subdirectory.
 - Zenodo hosts three downloadable bundles.
   - `Proteomics_Metabolomics_scRNAseq_Raw.zip` contains one top-level `raw/` directory.
-  - `Proteomics_Metabolomics_scRNAseq_Processed.zip` contains the top-level `processed/`, `intermediate/`, and `metadata/` directories.
+  - `Proteomics_Metabolomics_scRNAseq_Processed.zip` contains an outer `Proteomics_Metabolomics_scRNAseq_Processed/` directory, with `processed/`, `intermediate/`, and `metadata/` inside it.
   - `Flow_Data_and_Preprocessing.zip` (89 GB) contains the raw flow cytometry data and its preprocessing workflow. It is self-contained and is not extracted into the hierarchy below.
 
-The two archives other than the flow cytometry archive are complementary. Extract both directly into the repository's `data/` directory and not into a subdirectory or into an automatically named directory created by the default extraction behavior of your operating system. The directory tree shown below shows the paths and folder names compatible with the latest release of the data and scripts. Older paths and folder names from previous releases are not supported.
+The two archives other than the flow cytometry archive are complementary. Place their data directories directly beneath the repository's `data/` directory. For the Processed archive, copy `processed/`, `intermediate/`, and `metadata/` from inside its outer `Proteomics_Metabolomics_scRNAseq_Processed/` directory into `data/`. Place the Raw archive's `raw/` directory at `data/raw/`. Do not retain an extra archive-named wrapper directory beneath `data/`. The directory tree shown below shows the paths and folder names compatible with the latest release of the data and scripts. Older paths and folder names from previous releases are not supported.
 
 ```
 Lyme/
@@ -126,7 +126,12 @@ No standalone software package was developed for this study. To reproduce the an
 
 3. Download `Proteomics_Metabolomics_scRNAseq_Raw.zip` and `Proteomics_Metabolomics_scRNAseq_Processed.zip` from the [latest Zenodo data release](https://doi.org/10.5281/zenodo.15395686). Download `Flow_Data_and_Preprocessing.zip` only when rendering Figure 6d, e and Supplementary Figure 7, which require the raw flow cytometry data and its standalone preprocessing workflow.
 
-4. Extract `Proteomics_Metabolomics_scRNAseq_Raw.zip` and `Proteomics_Metabolomics_scRNAseq_Processed.zip` directly into `data/`. After extraction, the repository must contain `data/raw/`, `data/processed/`, `data/intermediate/`, and `data/metadata/`; an extra wrapper directory indicates an incorrect extraction. Keep the flow cytometry archive separate. The four small derived gating objects used by the figure scripts, except `fig_6.qmd` and `fig_s7.qmd`, are already supplied under `data/intermediate/flow_gating/`.
+4. Open the two archives and copy their data directories into the repository's `data/` directory:
+
+   - From the Raw archive, place `raw/` at `data/raw/`.
+   - From inside the Processed archive's outer `Proteomics_Metabolomics_scRNAseq_Processed/` directory, copy `processed/`, `intermediate/`, and `metadata/` into `data/`.
+
+   The final paths must be `data/raw/`, `data/processed/`, `data/intermediate/`, and `data/metadata/`. A path such as `data/Proteomics_Metabolomics_scRNAseq_Processed/processed/` is one level too deep and will not match the figure scripts. Keep the flow cytometry archive separate. The four small derived gating objects used by the figure scripts, except `fig_6.qmd` and `fig_s7.qmd`, are already supplied under `data/intermediate/flow_gating/`.
 
    `fig_6.qmd` and `fig_s7.qmd` also use assets from the standalone flow cytometry archive. When rendering Figure 6d, e and Supplementary Figure 7, place the files extracted from `Flow_Data_and_Preprocessing.zip` into a `Flow/` directory under `data/`.
 
