@@ -1,4 +1,4 @@
-# Supplementary Figure 12
+# Extended Data Figure 8
 
 
 ## Panel A: xCell enrichment effect sizes in public skin and PBMC datasets
@@ -555,7 +555,7 @@ figure_s12a_plot <- ggplot(
 
 figure_s12a <- here::here(
   "fig_s12_files",
-  "figure_S12a_xcell_cohens_d_heatmap.png"
+  "figure_ED08a_xcell_cohens_d_heatmap.png"
 )
 
 ragg::agg_png(
@@ -571,7 +571,7 @@ grDevices::dev.off() |> invisible()
 knitr::include_graphics(figure_s12a)
 ```
 
-![Figure S12a](fig_s12_files/figure_S12a_xcell_cohens_d_heatmap.png)
+![Extended Data Figure 8a](fig_ed8_files/figure_ED08a_xcell_cohens_d_heatmap.png)
 
 ## Panel B: fine cell-type abundance in public skin single-cell RNA-seq
 
@@ -726,7 +726,7 @@ figure_s12b_plot <- ggplot(
 
 figure_s12b <- here::here(
   "fig_s12_files",
-  "figure_S12b_fine_cell_abundance_forest_plot.png"
+  "figure_ED08b_fine_cell_abundance_forest_plot.png"
 )
 
 ragg::agg_png(
@@ -743,7 +743,7 @@ knitr::include_graphics(figure_s12b)
 ```
 
 ![Figure
-S12b](fig_s12_files/figure_S12b_fine_cell_abundance_forest_plot.png)
+S12b](fig_ed8_files/figure_ED08b_fine_cell_abundance_forest_plot.png)
 
 ``` r
 sessionInfo()

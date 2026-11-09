@@ -17,6 +17,8 @@ Together, these resources are intended to reproduce the analyses and figures rep
 
 ## Overall categories
 
+The final figure order is six main figures, eight Extended Data figures and eight Supplementary figures. See [FIGURE_MAP.tsv](FIGURE_MAP.tsv) for the old-to-new numbering.
+
 All the scripts and data are organized into four repeating categories:
 
 1. Proteomics & metabolomics
@@ -41,8 +43,9 @@ The two archives other than the flow cytometry archive are complementary. Place 
 ```
 Lyme/
 ├── README.md                             ----On GitHub----
-├── fig_1.qmd ... fig_7.qmd               # Main figure scripts
-├── fig_s*.qmd                            # Supplementary figure scripts
+├── fig_1.qmd ... fig_6.qmd               # Main figure scripts
+├── fig_ed1.qmd ... fig_ed8.qmd           # Extended Data figure scripts
+├── fig_s1.qmd ... fig_s8.qmd             # Supplementary figure scripts
 │
 ├── scripts/                              ----On GitHub----
 │   ├── 02_internal_pbmc_scrna/           # PBMC scRNA-seq of our cohort
@@ -109,7 +112,7 @@ Exact package versions are recorded by `sessionInfo()` at the end of each figure
 ### Hardware and resource requirements
 
 No specialized hardware is required for routine figure rendering or for the representative Figure 2 demo.
-The main exceptions are the full flow cytometry analysis, whose archive is approximately 89 GB before extraction, and the optional full refit in `fig_s5.qmd`, which can use up to 24 CPU cores. Routine rendering uses the supplied cached results unless the parameter that enables a full refit is selected.
+The main exceptions are the full flow cytometry analysis, whose archive is approximately 89 GB before extraction, and the optional full refit in `fig_ed3.qmd`, which can use up to 24 CPU cores. Routine rendering uses the supplied cached results unless the parameter that enables a full refit is selected.
 
 ## Quick start
 
@@ -124,21 +127,20 @@ No standalone software package was developed for this study. To reproduce the an
    cd Lyme
    ```
 
-3. Download `Proteomics_Metabolomics_scRNAseq_Raw.zip` and `Proteomics_Metabolomics_scRNAseq_Processed.zip` from the [latest Zenodo data release](https://doi.org/10.5281/zenodo.15395686). Download `Flow_Data_and_Preprocessing.zip` only when rendering Figure 6d, e and Supplementary Figure 7, which require the raw flow cytometry data and its standalone preprocessing workflow.
+3. Download `Proteomics_Metabolomics_scRNAseq_Raw.zip` and `Proteomics_Metabolomics_scRNAseq_Processed.zip` from the [latest Zenodo data release](https://doi.org/10.5281/zenodo.15395686). Download `Flow_Data_and_Preprocessing.zip` only when rendering Extended Data Figure 6d, e and Extended Data Figure 4, which require the raw flow cytometry data and its standalone preprocessing workflow.
 
 4. Open the two archives and copy their data directories into the repository's `data/` directory:
 
    - From the Raw archive, place `raw/` at `data/raw/`.
    - From inside the Processed archive's outer `Proteomics_Metabolomics_scRNAseq_Processed/` directory, copy `processed/`, `intermediate/`, and `metadata/` into `data/`.
 
-   The final paths must be `data/raw/`, `data/processed/`, `data/intermediate/`, and `data/metadata/`. A path such as `data/Proteomics_Metabolomics_scRNAseq_Processed/processed/` is one level too deep and will not match the figure scripts. Keep the flow cytometry archive separate. The four small derived gating objects used by the figure scripts, except `fig_6.qmd` and `fig_s7.qmd`, are already supplied under `data/intermediate/flow_gating/`.
+   The final paths must be `data/raw/`, `data/processed/`, `data/intermediate/`, and `data/metadata/`. A path such as `data/Proteomics_Metabolomics_scRNAseq_Processed/processed/` is one level too deep and will not match the figure scripts. Keep the flow cytometry archive separate. The four small derived gating objects used by the figure scripts, except `fig_ed6.qmd` and `fig_ed4.qmd`, are already supplied under `data/intermediate/flow_gating/`.
 
-   `fig_6.qmd` and `fig_s7.qmd` also use assets from the standalone flow cytometry archive. When rendering Figure 6d, e and Supplementary Figure 7, place the files extracted from `Flow_Data_and_Preprocessing.zip` into a `Flow/` directory under `data/`.
+   `fig_ed6.qmd` and `fig_ed4.qmd` also use assets from the standalone flow cytometry archive. When rendering Extended Data Figure 6d, e and Extended Data Figure 4, place the files extracted from `Flow_Data_and_Preprocessing.zip` into a `Flow/` directory under `data/`.
 
    Download and extraction of the Zenodo archives takes approximately 30 minutes on a 1-Gbps connection.
 
-5. To render a figure, from a system terminal opened in the repository root, run the
-corresponding .qmd file. For example, to render Figure 2, run:
+5. From a system terminal opened in the repository root, run:
 
    ```text
    quarto render fig_2.qmd
@@ -163,6 +165,7 @@ Typical demo runtime is under 20 minutes.
 ## License and versioning
 
 The code in this repository is licensed under the [MIT License](LICENSE). The accompanying Zenodo dataset is licensed separately under CC BY 4.0.
+
 
 ## Citation
 

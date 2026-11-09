@@ -3,3 +3,9 @@
 .RData
 .Ruserdata
 data/
+
+# Local build and review state
+/.quarto/
+/.release_work/
+**/*.quarto_ipynb
+/Rplots.pdf

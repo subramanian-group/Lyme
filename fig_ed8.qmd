@@ -1,5 +1,5 @@
 ---
-title: "Supplementary Figure 12"
+title: "Extended Data Figure 8"
 format: gfm
 editor_options:
   chunk_output_type: console
@@ -9,6 +9,8 @@ execute:
   message: false
   error: false
 ---
+
+
 
 ```{r libraries}
 #| echo: false
@@ -27,13 +29,13 @@ theme_set(
   theme_minimal(base_size = 10, base_family = "Arial")
 )
 
-dir.create(here::here("fig_s12_files"), showWarnings = FALSE)
+dir.create(here::here("fig_ed8_files"), showWarnings = FALSE)
 ```
 
 ## Panel A: xCell enrichment effect sizes in public skin and PBMC datasets
 
-```{r figure_S12a_xcell_cohens_d_heatmap}
-#| fig-cap: "Figure S12a"
+```{r figure_ED08a_xcell_cohens_d_heatmap}
+#| fig-cap: "Extended Data Figure 8a"
 
 public_data_environment <- new.env(parent = emptyenv())
 load(
@@ -277,8 +279,8 @@ figure_s12a_plot <- ggplot(
   coord_cartesian(expand = FALSE) 
 
 figure_s12a <- here::here(
-  "fig_s12_files",
-  "figure_S12a_xcell_cohens_d_heatmap.png"
+  "fig_ed8_files",
+  "figure_ED08a_xcell_cohens_d_heatmap.png"
 )
 
 ragg::agg_png(
@@ -296,8 +298,8 @@ knitr::include_graphics(figure_s12a)
 
 ## Panel B: fine cell-type abundance in public skin single-cell RNA-seq
 
-```{r figure_S12b_fine_cell_abundance_forest_plot}
-#| fig-cap: "Figure S12b"
+```{r figure_ED08b_fine_cell_abundance_forest_plot}
+#| fig-cap: "Extended Data Figure 8b"
 
 skin_abundance <- readr::read_csv(
   here::here(
@@ -448,8 +450,8 @@ figure_s12b_plot <- ggplot(
   )
 
 figure_s12b <- here::here(
-  "fig_s12_files",
-  "figure_S12b_fine_cell_abundance_forest_plot.png"
+  "fig_ed8_files",
+  "figure_ED08b_fine_cell_abundance_forest_plot.png"
 )
 
 ragg::agg_png(
@@ -468,3 +470,4 @@ knitr::include_graphics(figure_s12b)
 ```{r session_info}
 sessionInfo()
 ```
+

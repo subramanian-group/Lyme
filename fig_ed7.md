@@ -1,31 +1,7 @@
----
-title: "Figure S11"
-format: gfm
-editor_options:
-  chunk_output_type: console
----
+# Extended Data Figure 7
 
-```{r setup, include=FALSE}
-library(tidyverse)
-library(here)
-library(mice)
-library(colorspace)
-library(ragg)
 
-knitr::opts_chunk$set(
-  echo = TRUE,
-  warning = FALSE,
-  message = FALSE
-)
-
-theme_set(theme_minimal(base_family = "Arial"))
-update_geom_defaults("text", list(family = "Arial"))
-
-figure_output_dir <- here::here("fig_s11_files")
-dir.create(figure_output_dir, showWarnings = FALSE, recursive = TRUE)
-```
-
-```{r load_data}
+``` r
 load(here::here("data", "processed", "01_proteomics_metabolomics", "Data.RData"))
 
 load(here::here("data", "intermediate", "flow_gating", "bcell.RData"))
@@ -34,7 +10,7 @@ load(here::here("data", "intermediate", "flow_gating", "monocyte.RData"))
 load(here::here("data", "intermediate", "flow_gating", "dcnk.RData"))
 ```
 
-```{r flow_preprocessing}
+``` r
 flow <- list()
 flow$panelResults <- list(
   bcell = bcell,
@@ -87,9 +63,9 @@ colnames(flow$propsWide) <- gsub(" NK Cells", "", colnames(flow$propsWide))
 flow$propsLong$cluster <- gsub("yd", "gd", flow$propsLong$cluster)
 ```
 
-## Supplementary Figure S11
+## Supplementary Extended Data Figure 7
 
-```{r baseline_pbmc_symptom_pca}
+``` r
 symptoms <- data$directSymptoms |>
   dplyr::rename_with(
     ~ str_replace_all(., "Feverish.Chilly", "Feverish/Chilly"),
@@ -272,7 +248,17 @@ symptom_persistence_pca <- list(
 
 symptom_persistence_results <- purrr::map_dfr(symptom_persistence_pca, "lrt")
 symptom_persistence_results
+```
 
+    # A tibble: 4 × 5
+      cohort                    time      n n_persistent  p_lrt
+      <chr>                     <chr> <int>        <int>  <dbl>
+    1 All patients              T3       35           11 0.276 
+    2 All patients              T4       34            7 0.0306
+    3 Antibiotic-naive patients T3       15            5 0.524 
+    4 Antibiotic-naive patients T4       15            4 0.896 
+
+``` r
 purrr::walk(symptom_persistence_pca, function(result) {
   purrr::iwalk(result$loo, function(loo_result, timepoint) {
     message(
@@ -423,10 +409,14 @@ fig_s11 <- ggplot(
   )
 
 fig_s11
+```
 
+![](fig_ed7_files/figure-commonmark/baseline_pbmc_symptom_pca-1.png)
+
+``` r
 ggsave(
   plot = fig_s11,
-  filename = file.path(figure_output_dir, "figure_S11_longitudinal_proteomics_pca_recovery_symptoms.png"),
+  filename = file.path(figure_output_dir, "figure_ED07_longitudinal_proteomics_pca_recovery_symptoms.png"),
   device = ragg::agg_png,
   width = 6.24,
   height = 5.02,
@@ -436,6 +426,4 @@ ggsave(
 )
 ```
 
-```{r}
-sessionInfo()
-```{}
+sessionInfo() \`\`\`{}

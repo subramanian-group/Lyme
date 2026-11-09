@@ -1,0 +1,23 @@
+figure	script	asset_directory	previous_script
+Figure 1	fig_1.qmd	fig_1_files	fig_1.qmd
+Figure 2	fig_2.qmd	fig_2_files	fig_2.qmd
+Figure 3	fig_3.qmd	fig_3_files	fig_3.qmd
+Figure 4	fig_4.qmd	fig_4_files	fig_4.qmd
+Figure 5	fig_5.qmd	fig_5_files	fig_5.qmd
+Figure 6	fig_6.qmd	fig_6_files	fig_7.qmd
+Extended Data Figure 1	fig_ed1.qmd	fig_ed1_files	fig_s1.qmd
+Extended Data Figure 2	fig_ed2.qmd	fig_ed2_files	fig_s4.qmd
+Extended Data Figure 3	fig_ed3.qmd	fig_ed3_files	fig_s5.qmd
+Extended Data Figure 4	fig_ed4.qmd	fig_ed4_files	fig_s7.qmd
+Extended Data Figure 5	fig_ed5.qmd	fig_ed5_files	fig_s8.qmd
+Extended Data Figure 6	fig_ed6.qmd	fig_ed6_files	fig_6.qmd
+Extended Data Figure 7	fig_ed7.qmd	fig_ed7_files	fig_s11.qmd
+Extended Data Figure 8	fig_ed8.qmd	fig_ed8_files	fig_s12.qmd
+Supplementary Figure 1	fig_s1.qmd	fig_s1_files	fig_s2.qmd
+Supplementary Figure 2	fig_s2.qmd	fig_s2_files	fig_s3.qmd
+Supplementary Figure 3	fig_s3.qmd	fig_s3_files	fig_s6.qmd
+Supplementary Figure 4	fig_s4.qmd	fig_s4_files	fig_s9.qmd
+Supplementary Figure 5	fig_s5.qmd	fig_s5_files	fig_s10.qmd
+Supplementary Figure 6	fig_s6.qmd	fig_s6_files	fig_s13.qmd
+Supplementary Figure 7	fig_s7.qmd	fig_s7_files	fig_s14.qmd
+Supplementary Figure 8	fig_s8.qmd	fig_s8_files	fig_s15.qmd
