@@ -1,6 +1,7 @@
 # Figure 4
 
 
+
 ## Setup
 
 ``` r
@@ -201,6 +202,9 @@ fella_dir = normalizePath(
   winslash = "/",
   mustWork = TRUE
 )
+if (!file.exists(file.path(fella_dir, "pagerank.matrix.RData"))) {
+  stop("Missing deposited FELLA input: pagerank.matrix.RData. Restore it before rendering Figure 4a.")
+}
 fella.data <- loadKEGGdata(
   databaseDir = fella_dir,
   internalDir = FALSE,
@@ -214,6 +218,9 @@ generate_fella_pagerank_table = function(x) {
     threshold = 0.1,
     data = fella.data
   )
+  if (is.null(page) || !nrow(page)) {
+    stop("FELLA returned no results. Check its deposited graph and PageRank inputs before plotting Figure 4a.")
+  }
   list(PageRank = page)
 }
 
@@ -301,17 +308,24 @@ module_labels = dplyr::case_when(
   TRUE ~ rownames(d)
 )
 rownames(d) = module_labels
-module_types = c(
-  "Arginine", "Arginine", "Energy", "Sphingolipid", "Energy",
-  "Ketones", "Other", "Glycan", "Glycan", "Tryptophan",
-  "Tryptophan", "Other", "Sphingolipid", "Arginine", "Other",
-  "Sphingolipid", "Sphingolipid", "Other", "Energy", "Other"
+# Preserve the original figure's manual groups, keyed by stable KEGG module ID.
+module_group_by_id <- c(
+  M00844="Arginine", M00134="Arginine", M00845="Arginine",
+  M00029="Other", M00090="Other", M00034="Other", M00046="Other", M00897="Other",
+  M00094="Sphingolipid", M00099="Sphingolipid", M00100="Sphingolipid", M00092="Sphingolipid",
+  M00552="Energy", M00086="Energy", M00089="Energy",
+  M00074="Glycan", M00073="Glycan", M00115="Tryptophan", M00912="Tryptophan",
+  M00088="Ketones"
 )
-row_split = if (length(module_types) == nrow(d)) module_types else NULL
+module_ids <- stringr::str_extract(rownames(d), "M[0-9]{5}")
+stopifnot(!anyNA(module_ids), all(module_ids %in% names(module_group_by_id)))
+row_split <- factor(unname(module_group_by_id[module_ids]),
+                    levels=c("Arginine", "Other", "Sphingolipid", "Energy", "Glycan", "Tryptophan", "Ketones"))
 
 hm = Heatmap(
   as.matrix(-log10(d)),
   cluster_columns = FALSE,
+  cluster_row_slices = FALSE,
   row_split = row_split,
   row_names_side = "right",
   row_dend_side = "left",
@@ -553,19 +567,17 @@ knitr::include_graphics(figure4d)
 sessionInfo()
 ```
 
-    R version 4.4.1 (2024-06-14 ucrt)
+    R version 4.5.1 (2025-06-13 ucrt)
     Platform: x86_64-w64-mingw32/x64
-    Running under: Windows 11 x64 (build 22631)
+    Running under: Windows 11 x64 (build 26100)
 
     Matrix products: default
-
+      LAPACK version 3.12.1
 
     locale:
-    [1] LC_COLLATE=English_United States.utf8 
-    [2] LC_CTYPE=English_United States.utf8   
-    [3] LC_MONETARY=English_United States.utf8
-    [4] LC_NUMERIC=C                          
-    [5] LC_TIME=English_United States.utf8    
+    [1] LC_COLLATE=C                        LC_CTYPE=English_United States.utf8
+    [3] LC_MONETARY=C                       LC_NUMERIC=C                       
+    [5] LC_TIME=C                          
 
     time zone: America/Los_Angeles
     tzcode source: internal
@@ -575,35 +587,35 @@ sessionInfo()
     [8] base     
 
     other attached packages:
-     [1] ragg_1.3.2            ggprism_1.0.5         circlize_0.4.16      
-     [4] ComplexHeatmap_2.20.0 FELLA_1.24.0          lmtest_0.9-40        
-     [7] zoo_1.8-12            here_1.0.1            lubridate_1.9.3      
-    [10] forcats_1.0.0         stringr_1.5.1         dplyr_1.1.4          
-    [13] purrr_1.0.2           readr_2.1.5           tidyr_1.3.1          
-    [16] tibble_3.2.1          ggplot2_4.0.0         tidyverse_2.0.0      
+     [1] ragg_1.5.2            ggprism_1.0.7         circlize_0.4.18      
+     [4] ComplexHeatmap_2.26.1 FELLA_1.30.0          lmtest_0.9-40        
+     [7] zoo_1.9-1             here_1.0.2            lubridate_1.9.5      
+    [10] forcats_1.0.1         stringr_1.6.0         dplyr_1.2.1          
+    [13] purrr_1.2.2           readr_2.2.0           tidyr_1.3.2          
+    [16] tibble_3.3.1          ggplot2_4.0.3         tidyverse_2.0.0      
 
     loaded via a namespace (and not attached):
-     [1] tidyselect_1.2.1        farver_2.1.2            Biostrings_2.72.1      
-     [4] S7_0.2.0                fastmap_1.2.0           pacman_0.5.1           
-     [7] digest_0.6.37           timechange_0.3.0        lifecycle_1.0.4        
-    [10] cluster_2.1.6           KEGGREST_1.44.1         magrittr_2.0.3         
-    [13] compiler_4.4.1          rlang_1.1.4             tools_4.4.1            
-    [16] igraph_2.0.3            yaml_2.3.10             knitr_1.49             
-    [19] labeling_0.4.3          plyr_1.8.9              RColorBrewer_1.1-3     
-    [22] withr_3.0.2             BiocGenerics_0.50.0     stats4_4.4.1           
-    [25] colorspace_2.1-1        scales_1.4.0            iterators_1.0.14       
-    [28] cli_3.6.3               rmarkdown_2.29          crayon_1.5.3           
-    [31] generics_0.1.3          httr_1.4.7              tzdb_0.4.0             
-    [34] rjson_0.2.23            zlibbioc_1.50.0         parallel_4.4.1         
-    [37] XVector_0.44.0          matrixStats_1.4.1       vctrs_0.6.5            
-    [40] Matrix_1.7-0            jsonlite_1.8.9          IRanges_2.38.1         
-    [43] hms_1.1.3               GetoptLong_1.0.5        S4Vectors_0.42.1       
-    [46] clue_0.3-65             systemfonts_1.1.0       magick_2.8.4           
-    [49] foreach_1.5.2           glue_1.8.0              codetools_0.2-20       
-    [52] stringi_1.8.4           gtable_0.3.6            shape_1.4.6.1          
-    [55] GenomeInfoDb_1.40.1     UCSC.utils_1.0.0        pillar_1.10.1          
-    [58] htmltools_0.5.8.1       GenomeInfoDbData_1.2.12 R6_2.5.1               
-    [61] textshaping_0.4.0       doParallel_1.0.17       rprojroot_2.0.4        
-    [64] evaluate_1.0.1          lattice_0.22-6          png_0.1-8              
-    [67] Rcpp_1.0.13             xfun_0.48               pkgconfig_2.0.3        
-    [70] GlobalOptions_0.1.2    
+     [1] KEGGREST_1.50.0     shape_1.4.6.1       gtable_0.3.6       
+     [4] rjson_0.2.23        xfun_0.61           GlobalOptions_0.1.4
+     [7] lattice_0.22-7      tzdb_0.5.0          vctrs_0.7.3        
+    [10] tools_4.5.1         generics_0.1.4      stats4_4.5.1       
+    [13] parallel_4.5.1      cluster_2.1.8.3     pacman_0.5.1       
+    [16] pkgconfig_2.0.3     Matrix_1.7-3        RColorBrewer_1.1-3 
+    [19] S7_0.2.2            S4Vectors_0.48.1    lifecycle_1.0.5    
+    [22] compiler_4.5.1      farver_2.1.2        textshaping_1.0.5  
+    [25] Biostrings_2.78.0   Seqinfo_1.0.0       codetools_0.2-20   
+    [28] clue_0.3-68         htmltools_0.5.9     yaml_2.3.12        
+    [31] pillar_1.11.1       crayon_1.5.3        magick_2.9.1       
+    [34] iterators_1.0.14    foreach_1.5.2       tidyselect_1.2.1   
+    [37] digest_0.6.39       stringi_1.8.9       labeling_0.4.3     
+    [40] rprojroot_2.1.1     fastmap_1.2.0       colorspace_2.1-3   
+    [43] cli_3.6.6           magrittr_2.0.5      withr_3.0.3        
+    [46] scales_1.4.0        timechange_0.4.0    rmarkdown_2.32     
+    [49] XVector_0.50.0      httr_1.4.9          matrixStats_1.5.0  
+    [52] igraph_2.3.4        otel_0.2.0          GetoptLong_1.1.1   
+    [55] png_0.1-9           hms_1.1.4           evaluate_1.0.5     
+    [58] knitr_1.52          IRanges_2.44.0      doParallel_1.0.17  
+    [61] rlang_1.3.0         Rcpp_1.1.2          glue_1.8.1         
+    [64] BiocGenerics_0.56.0 jsonlite_2.0.0      R6_2.6.1           
+    [67] plyr_1.8.9          systemfonts_1.3.2  
+

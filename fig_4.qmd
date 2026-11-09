@@ -10,6 +10,8 @@ execute:
   error: false
 ---
 
+
+
 ## Setup
 
 ```{r}
@@ -210,6 +212,9 @@ fella_dir = normalizePath(
   winslash = "/",
   mustWork = TRUE
 )
+if (!file.exists(file.path(fella_dir, "pagerank.matrix.RData"))) {
+  stop("Missing deposited FELLA input: pagerank.matrix.RData. Restore it before rendering Figure 4a.")
+}
 fella.data <- loadKEGGdata(
   databaseDir = fella_dir,
   internalDir = FALSE,
@@ -223,6 +228,9 @@ generate_fella_pagerank_table = function(x) {
     threshold = 0.1,
     data = fella.data
   )
+  if (is.null(page) || !nrow(page)) {
+    stop("FELLA returned no results. Check its deposited graph and PageRank inputs before plotting Figure 4a.")
+  }
   list(PageRank = page)
 }
 
@@ -310,17 +318,24 @@ module_labels = dplyr::case_when(
   TRUE ~ rownames(d)
 )
 rownames(d) = module_labels
-module_types = c(
-  "Arginine", "Arginine", "Energy", "Sphingolipid", "Energy",
-  "Ketones", "Other", "Glycan", "Glycan", "Tryptophan",
-  "Tryptophan", "Other", "Sphingolipid", "Arginine", "Other",
-  "Sphingolipid", "Sphingolipid", "Other", "Energy", "Other"
+# Preserve the original figure's manual groups, keyed by stable KEGG module ID.
+module_group_by_id <- c(
+  M00844="Arginine", M00134="Arginine", M00845="Arginine",
+  M00029="Other", M00090="Other", M00034="Other", M00046="Other", M00897="Other",
+  M00094="Sphingolipid", M00099="Sphingolipid", M00100="Sphingolipid", M00092="Sphingolipid",
+  M00552="Energy", M00086="Energy", M00089="Energy",
+  M00074="Glycan", M00073="Glycan", M00115="Tryptophan", M00912="Tryptophan",
+  M00088="Ketones"
 )
-row_split = if (length(module_types) == nrow(d)) module_types else NULL
+module_ids <- stringr::str_extract(rownames(d), "M[0-9]{5}")
+stopifnot(!anyNA(module_ids), all(module_ids %in% names(module_group_by_id)))
+row_split <- factor(unname(module_group_by_id[module_ids]),
+                    levels=c("Arginine", "Other", "Sphingolipid", "Energy", "Glycan", "Tryptophan", "Ketones"))
 
 hm = Heatmap(
   as.matrix(-log10(d)),
   cluster_columns = FALSE,
+  cluster_row_slices = FALSE,
   row_split = row_split,
   row_names_side = "right",
   row_dend_side = "left",
@@ -548,3 +563,4 @@ knitr::include_graphics(figure4d)
 ```{r session_info}
 sessionInfo()
 ```
+
