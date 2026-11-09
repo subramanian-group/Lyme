@@ -1,6 +1,8 @@
 # Extended Data Figure 7
 
 
+
+
 ``` r
 load(here::here("data", "processed", "01_proteomics_metabolomics", "Data.RData"))
 
@@ -63,7 +65,7 @@ colnames(flow$propsWide) <- gsub(" NK Cells", "", colnames(flow$propsWide))
 flow$propsLong$cluster <- gsub("yd", "gd", flow$propsLong$cluster)
 ```
 
-## Supplementary Extended Data Figure 7
+## Extended Data Figure 7
 
 ``` r
 symptoms <- data$directSymptoms |>
@@ -320,7 +322,7 @@ symptom_persistence_axis_labels <- purrr::map_dfr(symptom_persistence_pca, funct
 symptom_scale_max <- max(symptom_persistence_plot_data$`Avg. Symptom Score`, na.rm = TRUE)
 figure_text_size <- 10 / ggplot2::.pt
 
-fig_s11 <- ggplot(
+fig_ed7 <- ggplot(
   symptom_persistence_plot_data,
   aes(
     x = x_panel,
@@ -408,14 +410,14 @@ fig_s11 <- ggplot(
     plot.margin = margin(8, 8, 8, 8)
   )
 
-fig_s11
+fig_ed7
 ```
 
 ![](fig_ed7_files/figure-commonmark/baseline_pbmc_symptom_pca-1.png)
 
 ``` r
 ggsave(
-  plot = fig_s11,
+  plot = fig_ed7,
   filename = file.path(figure_output_dir, "figure_ED07_longitudinal_proteomics_pca_recovery_symptoms.png"),
   device = ragg::agg_png,
   width = 6.24,
@@ -426,4 +428,50 @@ ggsave(
 )
 ```
 
-sessionInfo() \`\`\`{}
+``` r
+sessionInfo()
+```
+
+    R version 4.5.1 (2025-06-13 ucrt)
+    Platform: x86_64-w64-mingw32/x64
+    Running under: Windows 11 x64 (build 26100)
+
+    Matrix products: default
+      LAPACK version 3.12.1
+
+    locale:
+    [1] LC_COLLATE=C                        LC_CTYPE=English_United States.utf8
+    [3] LC_MONETARY=C                       LC_NUMERIC=C                       
+    [5] LC_TIME=C                          
+
+    time zone: America/Los_Angeles
+    tzcode source: internal
+
+    attached base packages:
+    [1] stats     graphics  grDevices utils     datasets  methods   base     
+
+    other attached packages:
+     [1] ragg_1.5.2       colorspace_2.1-3 mice_3.19.0      here_1.0.2      
+     [5] lubridate_1.9.5  forcats_1.0.1    stringr_1.6.0    dplyr_1.2.1     
+     [9] purrr_1.2.2      readr_2.2.0      tidyr_1.3.2      tibble_3.3.1    
+    [13] ggplot2_4.0.3    tidyverse_2.0.0 
+
+    loaded via a namespace (and not attached):
+     [1] gtable_0.3.6       shape_1.4.6.1      xfun_0.61          lattice_0.22-7    
+     [5] tzdb_0.5.0         vctrs_0.7.3        tools_4.5.1        Rdpack_2.6.6      
+     [9] generics_0.1.4     pan_2.0            pkgconfig_2.0.3    jomo_2.7-6        
+    [13] Matrix_1.7-3       RColorBrewer_1.1-3 S7_0.2.2           lifecycle_1.0.5   
+    [17] compiler_4.5.1     farver_2.1.2       textshaping_1.0.5  codetools_0.2-20  
+    [21] htmltools_0.5.9    yaml_2.3.12        glmnet_5.1         pillar_1.11.1     
+    [25] nloptr_2.2.1       MASS_7.3-65        reformulas_0.4.4   iterators_1.0.14  
+    [29] rpart_4.1.24       boot_1.3-31        foreach_1.5.2      mitml_0.4-5       
+    [33] nlme_3.1-168       tidyselect_1.2.1   digest_0.6.39      stringi_1.8.9     
+    [37] labeling_0.4.3     splines_4.5.1      rprojroot_2.1.1    fastmap_1.2.0     
+    [41] grid_4.5.1         cli_3.6.6          magrittr_2.0.5     utf8_1.2.6        
+    [45] survival_3.8-3     broom_1.0.13       withr_3.0.3        scales_1.4.0      
+    [49] backports_1.5.1    timechange_0.4.0   rmarkdown_2.32     otel_0.2.0        
+    [53] nnet_7.3-20        lme4_2.0-6         hms_1.1.4          evaluate_1.0.5    
+    [57] knitr_1.52         rbibutils_2.4.1    rlang_1.3.0        Rcpp_1.1.2        
+    [61] glue_1.8.1         minqa_1.2.8        jsonlite_2.0.0     R6_2.6.1          
+    [65] systemfonts_1.3.2
+

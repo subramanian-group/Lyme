@@ -1,5 +1,5 @@
 ---
-title: "lyme"
+title: "PBMC scRNA-seq preprocessing"
 output:
   html_document:
     df_print: paged

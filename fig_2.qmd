@@ -9,12 +9,13 @@ execute:
   echo: true
   warning: false
   message: false
-  error: true
+  error: false
 knitr:
   opts_chunk:
     dpi: 300
     fig.align: center
 ---
+
 
 ## Setup
 
@@ -107,6 +108,7 @@ conflicted::conflicts_prefer(dplyr::select,
                              dplyr::rename,
                              dplyr::desc,
                              base::setdiff,
+                             base::as.factor,
                              base::cbind,
                              base::rbind,
                              base::intersect,
@@ -436,13 +438,21 @@ if (requireNamespace("BiocParallel", quietly = TRUE)) {
 
 m_df = msigdbr(species = "Homo sapiens")
 m_df = as.data.frame(m_df)
+# msigdbr 10 and later renamed the collection and database-gene columns.
+if (!"gs_collection" %in% names(m_df)) {
+  m_df <- dplyr::rename(m_df, gs_collection = gs_cat, gs_subcollection = gs_subcat)
+}
+human_symbol_column <- if ("db_gene_symbol" %in% names(m_df)) {
+  "db_gene_symbol"
+} else {
+  "human_gene_symbol"
+}
 m_t2g = m_df |>
   dplyr::filter(
-    gs_cat == "H" |
-      (gs_cat == "C5" & gs_subcat %in% c("GO:BP", "GO:MF", "HPO")) #|
-    # (gs_cat == "C2" & gs_subcat == "CP:REACTOME")
+    gs_collection == "H" |
+      (gs_collection == "C5" & gs_subcollection %in% c("GO:BP", "GO:MF", "HPO"))
   ) |>
-  dplyr::select(gs_name, human_gene_symbol) |>
+  dplyr::transmute(gs_name, human_gene_symbol = .data[[human_symbol_column]]) |>
   dplyr::filter(human_gene_symbol %in% background) |>
   dplyr::distinct()
 
@@ -568,7 +578,7 @@ d$ID = factor(d$ID,levels = unique(c(d$ID[d$comparison=="T1-T2"], d$ID[d$compari
 
 pathway_levels <- levels(d$ID)
 pathway_labels <- vapply(
-  strwrap(pathway_levels, width = 25, simplify = FALSE),
+  strwrap(pathway_levels, width = 40, simplify = FALSE),
   paste,
   character(1),
   collapse = "\n"
@@ -678,7 +688,7 @@ olink_gsea <- ggplot(d,aes(x=pathway_x,y=comparison_y))+
     legend.key.size = unit(8,'pt'),
     legend.text = element_text(size = 8, margin = margin(t = 2)),
     legend.title = element_text(size= 8, lineheight = 0.9, margin = margin(b = 3)),
-    axis.text.x.top = element_text(size = 6.5, angle = 90, hjust = 0, vjust = 0.5),
+    axis.text.x.top = element_text(size = 5.5, angle = 90, hjust = 0, vjust = 0.5),
     axis.text.x.bottom = element_blank(),
     axis.text.y = element_text(size = 7, angle = 45, hjust = 0.5),
     axis.title = element_blank(),
@@ -1412,3 +1422,4 @@ knitr::include_graphics(figure2e_hclust_tree)
 ```{r session_info}
 sessionInfo()
 ```
+
