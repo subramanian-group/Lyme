@@ -7,9 +7,11 @@ format:
     code-fold: true
 execute:
   echo: true
-  warning: true
-  message: true
-  error: true
+  warning: false
+  message: false
+  error: false
+fig-show: hide
+out-width: "50%"
 ---
 
 ```{r libraries}
@@ -112,8 +114,6 @@ update_geom_defaults("text", list(size = 8, family = "Arial"))
 ### Panel B: Sample Availability Timeline
 ```{r 1b}
 #| fig-cap: "Figure 1b"
-#| fig-width: 2.88
-#| fig-height: 4.5
 
 time_levels <- c("T1", "T2", "T3", "T4")
 dataset_levels <- c(
@@ -309,7 +309,7 @@ sample_availability_timeline <- ggplot() +
     lineend = "round"
   )
 
-sample_availability_timeline
+# sample_availability_timeline
 
 if (!fs::dir_exists("fig_1_files")) {
   fs::dir_create("fig_1_files")
@@ -483,7 +483,7 @@ prospective_gender <- gender_counts |>
 prospective_demographics <- prospective_age + prospective_ethnicity + prospective_gender +
   plot_layout(widths = c(3.5, 3.5, 1))
 
-prospective_demographics
+# prospective_demographics
 
 # Save the plot as PNG
 pngfile <- fs::path("fig_1_files/figure_01c_cohort_demographics.png")
@@ -504,9 +504,6 @@ knitr::include_graphics(pngfile)
 ### Panel D: Lyme C6 Serology by Timepoint
 ```{r 1d}
 #| fig-cap: "Figure 1d"
-#| fig-width: 1.5
-#| fig-height: 2.2
-#| out-width: "1.5in"
 
 load(here("data", "raw", "01_proteomics_metabolomics", "OlinkPreprocessed.RData"))
 
@@ -673,7 +670,7 @@ if (!fs::dir_exists("fig_1_files")) {
   fs::dir_create("fig_1_files")
 }
 
-p
+# p
 
 # Save the plot as PNG
 pngfile <- fs::path("fig_1_files/figure_01d_c6_serology_by_timepoint.png")
@@ -694,8 +691,6 @@ knitr::include_graphics(pngfile)
 ### Panel E: Symptom Severity Bubble Map
 ```{r 1e}
 #| fig-cap: "Figure 1e"
-#| fig-width: 25 # width = 600*3/72
-#| fig-height: 8 # height = 225*2/72
 
 load(here("data", "raw", "01_proteomics_metabolomics", "OlinkPreprocessed.RData"))
 
@@ -737,30 +732,40 @@ levs <- gsub("\\.([a-z])", " \\1", levs)
 d2$name <- factor(d2$name, levels = levs, ordered = T)
 d2$time <- factor(d2$time, levels = c("Diagnosis", "6 Months", "1 Year"), ordered = T)
 d2 <- d2[order(d2$id), ]
+
 p <- ggplot(d2[d2$name != "Avg. Symptom Score", ], aes(x = id, y = name, size = `Symptom Score`, col = `Symptom Score`)) +
   geom_point(alpha = 0.75) +
   scale_color_gradient(low = "white", high = "red", limits = c(0, 1), breaks = seq(0, 1, by = 0.25)) +
   guides(color = guide_legend(), size = guide_legend()) +
-  scale_size_continuous(range = c(1, 10), limits = c(0, 1), breaks = seq(0, 1, by = 0.25)) +
-  theme_minimal(base_size = 38) +
+  scale_size_continuous(range = c(0.2, 2.5), limits = c(0, 1), breaks = seq(0, 1, by = 0.25)) +
+  theme_minimal(base_size = 7) +
   theme(
     axis.text.x = element_blank(),
     axis.title.x = element_blank(),
-    axis.title.y = element_blank()
+    axis.title.y = element_blank(),
+    legend.key.size = unit(0.15, "in")
   ) +
   facet_wrap(vars(time), nrow = 1, drop = TRUE, scales = "free_x")
-# png("figures_final/Demographics/Symptom time bubble plot skinny.png",width = 600*3,height = 225*2)
-# print(p)
-# dev.off()
 
-p
+# Save the plot as PNG
+pngfile <- fs::path("fig_1_files/figure_01e_symptom_bubble_plot.png")
+
+ggsave(
+  pngfile,
+  p,
+  device = ragg::agg_png,
+  width = 5.17,
+  height = 1.6,
+  units = "in",
+  dpi = 600
+)
+
+knitr::include_graphics(pngfile)
 ```
 
 ### Panel F: Average Symptom Score Over Time
 ```{r 1f}
 #| fig-cap: "Figure 1f"
-#| fig-width: 9.375  # width = 225*3/72
-#| fig-height: 11.11 # height = 400*2/72
 
 d2$id2 <- gsub(" T.*", "", d2$id)
 outlier_35em <- d2 |>
@@ -790,11 +795,6 @@ p2 <- ggplot(d2[d2$name == "Avg. Symptom Score", ], aes(x = time, y = `Symptom S
     axis.text.x = element_text(angle = 45, hjust = 1),
     axis.title.x = element_blank()
   )
-# png("figures_final/Demographics/Avg sym score boxplot.png",width = 225*3,height = 400*2)
-# print(p2)
-# dev.off()
-#
-
 
 pngfile <- fs::path("fig_1_files", "figure_01f_average_symptom_score_by_timepoint.png")
 ggsave(
@@ -807,14 +807,12 @@ ggsave(
   dpi = 300
 )
 
-p2
+knitr::include_graphics(pngfile)
 ```
 
 ### Panel G: Symptom-Clinical Correlation Matrix
 ```{r 1g}
 #| fig-cap: "Figure 1g"
-#| fig-width: 35   # width = 600*3/72
-#| fig-height: 25  # height = 600*3/72
 
 pacman::p_load(corrplot)
 
@@ -884,7 +882,9 @@ rownames(p) <- names
 
 col <- colorRampPalette(c("blue", "white", "red"))(20)
 
-png("fig_1_files/figure_01g_symptom_clinical_correlation_matrix.png", width = 2100, height = 600 * 3)
+png_file <- "fig_1_files/figure_01g_symptom_clinical_correlation_matrix.png"
+
+png(png_file, width = 2100, height = 600 * 3)
 
 # significance stars
 sig_stars <- ifelse(p <= 0.001, "***",
@@ -906,29 +906,10 @@ corrplot(
   mar = c(l = 0, 0, 0, 0) # This line removes the whitespace margins
 )
 
-# corrplot(r,type="upper", order="hclust", col=col,tl.cex = 3,cl.cex = 3,tl.col = 'black',diag = F,
-#          p.mat = c$p, sig.level = 0.05, insig = "blank")
 dev.off()
 
-# corrplot(r,
-#   type = "upper", order = "hclust", col = col, tl.cex = 3, cl.cex = 3, tl.col = "black", diag = F,
-#   p.mat = c$p, sig.level = 0.05, insig = "blank"
-# )
-
-corrplot_panel <- corrplot(
-  r,
-  type = "upper", order = "hclust", col = col,
-  tl.cex = 4, cl.cex = 4, tl.col = "black",
-  diag = FALSE,
-  p.mat = p,
-  sig.level = c(0.001, 0.01, 0.05),
-  insig = "label_sig",
-  pch.cex = 4,
-  pch.col = "black",
-  mar = c(l = 0, 0, 0, 0)
-)
-
-invisible(corrplot_panel)
+# Explicitly embed the saved graphic into the Markdown output
+knitr::include_graphics(png_file)
 ```
 
 ```{r session_info}

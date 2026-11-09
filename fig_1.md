@@ -96,21 +96,7 @@ conflicts_prefer(dplyr::select,
                  dplyr::count,
                  dplyr::rename,
                  dplyr::desc)
-```
 
-</details>
-
-    [conflicted] Will prefer dplyr::select over any other package.
-    [conflicted] Will prefer dplyr::filter over any other package.
-    [conflicted] Will prefer dplyr::slice over any other package.
-    [conflicted] Will prefer dplyr::count over any other package.
-    [conflicted] Will prefer dplyr::rename over any other package.
-    [conflicted] Will prefer dplyr::desc over any other package.
-
-<details class="code-fold">
-<summary>Code</summary>
-
-``` r
 # Set a global theme and base size
 theme_set(
   theme_minimal()
@@ -321,28 +307,8 @@ sample_availability_timeline <- ggplot() +
     lineend = "round"
   )
 
-sample_availability_timeline
-```
+# sample_availability_timeline
 
-</details>
-
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    not found in Windows font database
-
-    Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : font
-    family not found in Windows font database
-
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
-    font family not found in Windows font database
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
-    font family not found in Windows font database
-
-![Figure 1b](fig_1_files/figure-commonmark/1b-1.png)
-
-<details class="code-fold">
-<summary>Code</summary>
-
-``` r
 if (!fs::dir_exists("fig_1_files")) {
   fs::dir_create("fig_1_files")
 }
@@ -378,17 +344,7 @@ sampleData <- read_csv(
 ) |>
   mutate(Subject_ID = Subject_ID |>
     as.character())
-```
 
-</details>
-
-    New names:
-    • `` -> `...1`
-
-<details class="code-fold">
-<summary>Code</summary>
-
-``` r
 condition_colors <- c(
   Control = "#F8766D",
   Patient = "#00BFC4"
@@ -531,17 +487,8 @@ prospective_gender <- gender_counts |>
 prospective_demographics <- prospective_age + prospective_ethnicity + prospective_gender +
   plot_layout(widths = c(3.5, 3.5, 1))
 
-prospective_demographics
-```
+# prospective_demographics
 
-</details>
-
-![Figure 1c](fig_1_files/figure-commonmark/1c-1.png)
-
-<details class="code-fold">
-<summary>Code</summary>
-
-``` r
 # Save the plot as PNG
 pngfile <- fs::path("fig_1_files/figure_01c_cohort_demographics.png")
 
@@ -733,31 +680,8 @@ if (!fs::dir_exists("fig_1_files")) {
   fs::dir_create("fig_1_files")
 }
 
-p
-```
+# p
 
-</details>
-
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
-    font family not found in Windows font database
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
-    font family not found in Windows font database
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
-    font family not found in Windows font database
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
-    font family not found in Windows font database
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
-    font family not found in Windows font database
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :
-    font family not found in Windows font database
-
-<img src="fig_1_files/figure-commonmark/1d-1.png" style="width:1.5in"
-alt="Figure 1d" />
-
-<details class="code-fold">
-<summary>Code</summary>
-
-``` r
 # Save the plot as PNG
 pngfile <- fs::path("fig_1_files/figure_01d_c6_serology_by_timepoint.png")
 
@@ -776,8 +700,7 @@ knitr::include_graphics(pngfile)
 
 </details>
 
-<img src="fig_1_files/figure_01d_c6_serology_by_timepoint.png"
-style="width:1.5in" alt="Figure 1d" />
+![Figure 1d](fig_1_files/figure_01d_c6_serology_by_timepoint.png)
 
 ### Panel E: Symptom Severity Bubble Map
 
@@ -825,31 +748,40 @@ levs <- gsub("\\.([a-z])", " \\1", levs)
 d2$name <- factor(d2$name, levels = levs, ordered = T)
 d2$time <- factor(d2$time, levels = c("Diagnosis", "6 Months", "1 Year"), ordered = T)
 d2 <- d2[order(d2$id), ]
+
 p <- ggplot(d2[d2$name != "Avg. Symptom Score", ], aes(x = id, y = name, size = `Symptom Score`, col = `Symptom Score`)) +
   geom_point(alpha = 0.75) +
   scale_color_gradient(low = "white", high = "red", limits = c(0, 1), breaks = seq(0, 1, by = 0.25)) +
   guides(color = guide_legend(), size = guide_legend()) +
-  scale_size_continuous(range = c(1, 10), limits = c(0, 1), breaks = seq(0, 1, by = 0.25)) +
-  theme_minimal(base_size = 38) +
+  scale_size_continuous(range = c(0.2, 2.5), limits = c(0, 1), breaks = seq(0, 1, by = 0.25)) +
+  theme_minimal(base_size = 7) +
   theme(
     axis.text.x = element_blank(),
     axis.title.x = element_blank(),
-    axis.title.y = element_blank()
+    axis.title.y = element_blank(),
+    legend.key.size = unit(0.15, "in")
   ) +
   facet_wrap(vars(time), nrow = 1, drop = TRUE, scales = "free_x")
-# png("figures_final/Demographics/Symptom time bubble plot skinny.png",width = 600*3,height = 225*2)
-# print(p)
-# dev.off()
 
-p
+# Save the plot as PNG
+pngfile <- fs::path("fig_1_files/figure_01e_symptom_bubble_plot.png")
+
+ggsave(
+  pngfile,
+  p,
+  device = ragg::agg_png,
+  width = 5.17,
+  height = 1.6,
+  units = "in",
+  dpi = 600
+)
+
+knitr::include_graphics(pngfile)
 ```
 
 </details>
 
-    Warning: Removed 12 rows containing missing values or values outside the scale range
-    (`geom_point()`).
-
-![Figure 1e](fig_1_files/figure-commonmark/1e-1.png)
+![Figure 1e](fig_1_files/figure_01e_symptom_bubble_plot.png)
 
 ### Panel F: Average Symptom Score Over Time
 
@@ -885,22 +817,6 @@ p2 <- ggplot(d2[d2$name == "Avg. Symptom Score", ], aes(x = time, y = `Symptom S
     axis.text.x = element_text(angle = 45, hjust = 1),
     axis.title.x = element_blank()
   )
-```
-
-</details>
-
-    Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-    ℹ Please use `linewidth` instead.
-
-<details class="code-fold">
-<summary>Code</summary>
-
-``` r
-# png("figures_final/Demographics/Avg sym score boxplot.png",width = 225*3,height = 400*2)
-# print(p2)
-# dev.off()
-#
-
 
 pngfile <- fs::path("fig_1_files", "figure_01f_average_symptom_score_by_timepoint.png")
 ggsave(
@@ -912,30 +828,14 @@ ggsave(
   units = "in",
   dpi = 300
 )
+
+knitr::include_graphics(pngfile)
 ```
 
 </details>
 
-    Warning: Removed 1 row containing non-finite outside the scale range
-    (`stat_boxplot()`).
-
-    Warning: Removed 1 row containing missing values or values outside the scale range
-    (`geom_point()`).
-
-<details class="code-fold">
-<summary>Code</summary>
-
-``` r
-p2
-```
-
-</details>
-
-    Warning: Removed 1 row containing non-finite outside the scale range (`stat_boxplot()`).
-    Removed 1 row containing missing values or values outside the scale range
-    (`geom_point()`).
-
-![Figure 1f](fig_1_files/figure-commonmark/1f-1.png)
+![Figure
+1f](fig_1_files/figure_01f_average_symptom_score_by_timepoint.png)
 
 ### Panel G: Symptom-Clinical Correlation Matrix
 
@@ -1043,7 +943,9 @@ rownames(p) <- names
 
 col <- colorRampPalette(c("blue", "white", "red"))(20)
 
-png("fig_1_files/figure_01g_symptom_clinical_correlation_matrix.png", width = 2100, height = 600 * 3)
+png_file <- "fig_1_files/figure_01g_symptom_clinical_correlation_matrix.png"
+
+png(png_file, width = 2100, height = 600 * 3)
 
 # significance stars
 sig_stars <- ifelse(p <= 0.001, "***",
@@ -1065,8 +967,6 @@ corrplot(
   mar = c(l = 0, 0, 0, 0) # This line removes the whitespace margins
 )
 
-# corrplot(r,type="upper", order="hclust", col=col,tl.cex = 3,cl.cex = 3,tl.col = 'black',diag = F,
-#          p.mat = c$p, sig.level = 0.05, insig = "blank")
 dev.off()
 ```
 
@@ -1079,37 +979,14 @@ dev.off()
 <summary>Code</summary>
 
 ``` r
-# corrplot(r,
-#   type = "upper", order = "hclust", col = col, tl.cex = 3, cl.cex = 3, tl.col = "black", diag = F,
-#   p.mat = c$p, sig.level = 0.05, insig = "blank"
-# )
-
-corrplot_panel <- corrplot(
-  r,
-  type = "upper", order = "hclust", col = col,
-  tl.cex = 4, cl.cex = 4, tl.col = "black",
-  diag = FALSE,
-  p.mat = p,
-  sig.level = c(0.001, 0.01, 0.05),
-  insig = "label_sig",
-  pch.cex = 4,
-  pch.col = "black",
-  mar = c(l = 0, 0, 0, 0)
-)
+# Explicitly embed the saved graphic into the Markdown output
+knitr::include_graphics(png_file)
 ```
 
 </details>
 
-![Figure 1g](fig_1_files/figure-commonmark/1g-1.png)
-
-<details class="code-fold">
-<summary>Code</summary>
-
-``` r
-invisible(corrplot_panel)
-```
-
-</details>
+![Figure
+1g](fig_1_files/figure_01g_symptom_clinical_correlation_matrix.png)
 
 <details class="code-fold">
 <summary>Code</summary>
