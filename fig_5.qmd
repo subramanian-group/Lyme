@@ -485,9 +485,8 @@ fig_5c
 
 # pseudobulk
 ```{r pseudobulk}
-if (file.exists(figure5_pseudobulk_counts_path)) {
-  cts.split.modified <- readRDS(figure5_pseudobulk_counts_path)
-} else {
+# Always rebuild pseudobulk from the cell-level originalexp counts.
+{
   cts <- Seurat::AggregateExpression(
     res_0.9,
     group.by = c("cell_type_fine_full", "sample"),
@@ -525,80 +524,41 @@ participants <- readr::read_csv(
 
 figure5_de_samples <- c("L204127_T1", "L204127_T4", "L204185_T1", "L204185_T4")
 
-if (file.exists(figure5_de_time_path)) {
-  de_time <- readRDS(figure5_de_time_path)
-} else {
-  countData_list <- cts.split.modified |>
-    purrr::keep(~ all(figure5_de_samples %in% colnames(.x))) |>
-    purrr::map(
-      ~ as.data.frame(.x) |>
-        dplyr::select(dplyr::all_of(figure5_de_samples)) |>
-        dplyr::filter(rowSums(.) > 0)
-    )
-
-  colData_list <- countData_list |>
-    purrr::map(
-      ~ participants |>
-        dplyr::filter(sample %in% colnames(.x)) |>
-        dplyr::arrange(match(sample, colnames(.x))) |>
-        tibble::column_to_rownames("sample")
-    )
-
-  stopifnot(
-    all(purrr::map2_lgl(
-      countData_list,
-      colData_list,
-      ~ identical(colnames(.x), rownames(.y))
-    ))
+source(here::here("scripts", "02_internal_pbmc_scrna", "time_de_helpers.R"))
+time_analysis <- fit_time_de(cts.split.modified, participants, figure5_de_samples)
+countData_list <- time_analysis$countData_list
+colData_list <- time_analysis$colData_list
+time <- time_analysis$time
+de_time <- time_analysis$results
+gene_annotation <- tibble(ID = unique(de_time$ID)) |>
+  mutate(
+    gene = AnnotationDbi::mapIds(
+      org.Hs.eg.db::org.Hs.eg.db,
+      keys = ID,
+      keytype = "ENSEMBL",
+      column = "SYMBOL",
+      multiVals = "first"
+    ),
+    role = AnnotationDbi::mapIds(
+      org.Hs.eg.db::org.Hs.eg.db,
+      keys = ID,
+      keytype = "ENSEMBL",
+      column = "GENENAME",
+      multiVals = "first"
+    ),
+    gene = coalesce(gene, ID),
+    role = coalesce(role, "")
   )
 
-  time <- purrr::map2(
-    countData_list,
-    colData_list,
-    ~ DESeq2::DESeqDataSetFromMatrix(
-      countData = round(.x),
-      colData = .y,
-      design = ~ Subject_ID + time
-    ) |>
-      DESeq2::DESeq()
-  )
+de_time <- de_time |>
+  left_join(gene_annotation, by = "ID") |>
+  dplyr::select(cell, gene, ID, role, padj, baseMean, log2FoldChange, lfcSE, stat, pvalue)
+de_time_hits <- select_time_de_hits(de_time, time_analysis$eligibility)
+# This exact gene set drives both the table export and Figure 5e.
+table_s8 <- time_de_table(de_time_hits)
+readr::write_csv(table_s8, file.path(figure5_pbmc_intermediate_dir, "supplementary_table_8.csv"))
+saveRDS(de_time, figure5_de_time_path)
 
-  names(time) <- names(countData_list)
-
-  de_time <- purrr::map_dfr(
-    .x = time,
-    ~ DESeq2::results(.x, contrast = c("time", "T1", "T4")) |>
-      as.data.frame() |>
-      rownames_to_column("ID"),
-    .id = "cell"
-  )
-
-  gene_annotation <- tibble(ID = unique(de_time$ID)) |>
-    mutate(
-      gene = AnnotationDbi::mapIds(
-        org.Hs.eg.db::org.Hs.eg.db,
-        keys = ID,
-        keytype = "ENSEMBL",
-        column = "SYMBOL",
-        multiVals = "first"
-      ),
-      role = AnnotationDbi::mapIds(
-        org.Hs.eg.db::org.Hs.eg.db,
-        keys = ID,
-        keytype = "ENSEMBL",
-        column = "GENENAME",
-        multiVals = "first"
-      ),
-      gene = coalesce(gene, ID),
-      role = coalesce(role, "")
-    )
-
-  de_time <- de_time |>
-    left_join(gene_annotation, by = "ID") |>
-    dplyr::select(cell, gene, ID, role, padj, baseMean, log2FoldChange, lfcSE, stat, pvalue)
-
-  saveRDS(de_time, figure5_de_time_path)
-}
 ```
 # 5d
 ### Panel D: Cell-Type Abundance Forest Plot
@@ -725,8 +685,7 @@ fig_5d
 ### Panel E: Differentially Expressed Gene Counts by Cell Type
 ```{r de_number_plot}
 # total number of significant genes per cell type
-fig_5e <- de_time |> 
-  filter(padj <= 0.05) |> 
+fig_5e <- de_time_hits |>
   dplyr::count(cell) |> 
   mutate(developmental_order = # to arrange by developmental order after n
            case_when(

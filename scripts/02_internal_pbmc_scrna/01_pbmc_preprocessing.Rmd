@@ -34,24 +34,21 @@ pbmc_pseudobulk_path <- file.path(
 pbmc_de_time_path <- file.path(pbmc_processed_dir, "figure5_time_de_by_cell_type.rds")
 pbmc_metadata_path <- file.path(repo_root, "data", "metadata", "sc_sampleData.csv")
 
-required_caches <- c(
+required_inputs <- c(
   pbmc_integrated_path,
   pbmc_annotated_path,
-  pbmc_pseudobulk_path,
-  pbmc_de_time_path,
   pbmc_metadata_path
 )
-missing_caches <- required_caches[!file.exists(required_caches)]
-if (length(missing_caches)) {
+missing_inputs <- required_inputs[!file.exists(required_inputs)]
+if (length(missing_inputs)) {
   stop(
-    "Missing required deposited PBMC cache(s):\n- ",
-    paste(missing_caches, collapse = "\n- ")
+    "Missing required deposited PBMC input(s):\n- ",
+    paste(missing_inputs, collapse = "\n- ")
   )
 }
 
-# Use the compact deposited caches during the default smoke-test render.
-cts.split.modified <- readRDS(pbmc_pseudobulk_path)
-de_time <- readRDS(pbmc_de_time_path)
+# Rebuild pseudobulk and DE results in the enabled analysis chunks below.
+# The default smoke test does not read stored analytical results.
 
 knitr::opts_chunk$set(
   eval = isTRUE(params$run_exploratory_analysis),
@@ -60,8 +57,8 @@ knitr::opts_chunk$set(
 )
 
 message(
-  "Using deposited PBMC caches for the default render:\n- ",
-  paste(required_caches, collapse = "\n- ")
+  "Validated deposited PBMC inputs for the default render:\n- ",
+  paste(required_inputs, collapse = "\n- ")
 )
 
 if (isTRUE(params$run_exploratory_analysis)) {
@@ -93,10 +90,11 @@ if (isTRUE(params$run_exploratory_analysis)) {
 }
 ```
 
-The default render validates and loads the deposited PBMC caches while skipping the
-legacy exploratory chunks below. The raw 10x inputs are not part of the extracted
-data deposit, so the disabled raw-import and integration chunks are retained as
-provenance rather than presented as an executable end-to-end rebuild.
+The default render validates deposited cell-level inputs and skips the legacy
+exploratory chunks below. Set `run_exploratory_analysis: true` to rebuild pseudobulk
+and fit the time-course analysis without stored pseudobulk or DE results. The raw
+10x import and integration chunks remain disabled because those inputs are not
+part of the extracted deposit.
 
 ```{r import, eval=FALSE, include=FALSE}
 # Each sample directory contains its barcodes.tsv.gz, features.tsv.gz, and
@@ -570,43 +568,13 @@ participants <- readr::read_csv(
   show_col_types = FALSE
 )
 
-# # Dropping empty rows instead of empty cell types
-# countData <- map_dfr(cts.split.modified, ~as.data.frame(.x) |> rownames_to_column(), .id ="cell")
-# 
-# countData <- countData |> dplyr::select(c(1, 2, L204127_T1, L204127_T4, L204185_T1, L204185_T4))) |> drop_na() |>
-#   mutate(cell = cell |> as.factor())
-# 
-# countData_list <- split.data.frame(countData, f = factor(countData$cell)) |> 
-# map(.x = _, ~dplyr::select(.x, c(L204127_T1, L204127_T4, L204185_T1, L204185_T4)))
-
-# # Dropping empty cell types instead of empty rows
-countData_list <- map(cts.split.modified[-c(7,8)], ~as.data.frame(.x) |>
-                        dplyr::select(c(L204127_T1, L204127_T4, L204185_T1, L204185_T4))
-                      )
-
-colData_list <- map(countData_list, ~ .x |> colnames() |> tibble() |> dplyr::rename("sample" = 1) |> inner_join(participants))
-
-time <- vector("list", length = length(countData_list))
-
-for(i in seq_along(time)){ 
-  time[[i]] <- DESeqDataSetFromMatrix(countData = countData_list[[i]],
-                                           colData = colData_list[[i]],
-                                           design = ~ as.factor(Subject_ID) + 
-                                        (time|> as.factor() |> relevel(ref = "T4"))
-                                      )
-  # run DESeq2
-  time[[i]] <- DESeq(time[[i]])
-}
-
-# names(time) <- countData$cell |> levels()
-names(time) <- cts.split.modified[-c(7,8)] |> names()
-
-de_time <- map_dfr(
-  .x = time,
-  ~ .x |> results() |> as.data.frame() |> # filter(padj < 0.05) |> 
-    rownames_to_column(),
-  .id ="cell"
-)
+source(here::here("scripts", "02_internal_pbmc_scrna", "time_de_helpers.R"))
+# Use the same samples, fitting options and reporting rule as Figure 5e.
+time_analysis <- fit_time_de(cts.split.modified, participants)
+countData_list <- time_analysis$countData_list
+colData_list <- time_analysis$colData_list
+time <- time_analysis$time
+de_time <- time_analysis$results
 
 genes <- readRDS(
   here::here(
@@ -626,9 +594,10 @@ genes <- genes |>
     )
 
 de_time <- de_time |> 
-  dplyr::rename(ID = rowname) |> 
   left_join(genes, by = "ID")|>
-  dplyr::select(cell, gene, ID, role, padj, 3:8)
+  dplyr::select(cell, gene, ID, role, padj, baseMean, log2FoldChange, lfcSE, stat, pvalue)
+
+de_time_hits <- select_time_de_hits(de_time, time_analysis$eligibility)
 
 # # de_time |> DT::datatable() |>
 # #   DT::formatRound(digits =2, columns = 3:8)
@@ -653,33 +622,17 @@ combined_values <- left_join(de_time |>
           by = "cell_id") |> 
   pivot_longer(cols = 10:13, names_to = "sample") 
 
-# removing genes where even a single sample has a normalized count of zero
-combined_values_wide <- left_join(de_time |>
-            unite(cell_id, cell, ID, sep = "_"),
-          normalized_values |>
-            unite(cell_id, cell, ID, sep = "_"),
-          by = "cell_id") |>
-  separate(col = cell_id, into = c("cell", "ID"), sep = "_") |>
-  filter(if_all(where(is.numeric), ~ .x != 0)) # filter rows where all numeric are non-zero
+# Require positive raw counts in all four samples, after fitting DESeq2.
+# Eligibility is computed only from counts, never from p-values or other statistics.
+combined_values_wide <- left_join(de_time_hits, normalized_values, by = c("cell", "ID"))
+table_s3 <- time_de_table(de_time_hits)
+readr::write_csv(table_s3, file.path(pbmc_table_dir, "supplementary_table_8.csv"))
 
-table_s3 <- combined_values_wide |> filter(padj <= 0.05) |> 
-  rename(
-    ensembl_id = ID,
-    gene_name = gene,
-    gene_function = role,
-    mean_expression = baseMean,
-    log2_fold_change = log2FoldChange,
-    lfc_standard_error = lfcSE,
-    wald_statistic = stat,
-    p_value = pvalue,
-    adjusted_p_value = padj
-  )
 ```
 
 ```{r de_number_plot}
 # total number of significant genes per cell type
-de_number <- de_time |> 
-  filter(padj <= 0.05) |> 
+de_number <- de_time_hits |>
   dplyr::count(cell) |> 
   mutate(developmental_order = # to arrange by developmental order after n
            case_when(
@@ -732,8 +685,7 @@ significant_cells <- de_time |>
   pluck("cell")
 
 de_time2 <- de_time |> 
-  dplyr::slice(-61319) |> # the gene CCL3L1 occurs twice since it has two ensembl IDs
-    drop_na() |>
+  drop_na() |>
   mutate(`FDR < 0.05` = (padj <= 0.05) |> as.factor(),
           p_log = -log10(pvalue)) 
 
