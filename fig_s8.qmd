@@ -107,7 +107,7 @@ abbreviate_subcluster_labels <- function(x) {
   )
 }
 
-plot_subcluster_dotplot <- function(plot_data) {
+plot_subcluster_dotplot <- function(plot_data, top_label_size = 7) {
   dot_data <- plot_data$dot_data |>
     dplyr::mutate(
       id = factor(as.character(id), levels = plot_data$id_levels),
@@ -156,7 +156,7 @@ plot_subcluster_dotplot <- function(plot_data) {
         angle = 55,
         hjust = 0,
         vjust = 0,
-        size = 7,
+        size = top_label_size,
         face = "bold"
       ),
       axis.text.x.bottom = ggplot2::element_blank(),
@@ -240,7 +240,7 @@ figure_s15a_umap <- here::here(
 )
 
 figure_s15a_data <- load_subcluster_plot_data("endothelial")
-figure_s15a_dotplot_plot <- plot_subcluster_dotplot(figure_s15a_data)
+figure_s15a_dotplot_plot <- plot_subcluster_dotplot(figure_s15a_data, top_label_size = 5)
 figure_s15a_umap_plot <- plot_subcluster_umap(figure_s15a_data, "Endothelial cells")
 
 ggplot2::ggsave(
@@ -324,7 +324,7 @@ figure_s15c_umap <- here::here(
 )
 
 figure_s15c_data <- load_subcluster_plot_data("keratinocyte")
-figure_s15c_dotplot_plot <- plot_subcluster_dotplot(figure_s15c_data)
+figure_s15c_dotplot_plot <- plot_subcluster_dotplot(figure_s15c_data, top_label_size = 5)
 figure_s15c_umap_plot <- plot_subcluster_umap(figure_s15c_data, "Keratinocytes")
 
 ggplot2::ggsave(
