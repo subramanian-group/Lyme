@@ -1,6 +1,15 @@
 # Supplementary Figure 1
 
 
+## Selected publication artwork
+
+<a href="fig_s1_files/figure_S01_literature_review_prisma_publication.png"><img src="fig_s1_files/figure_S01_literature_review_prisma_publication.png" alt="Supplementary Figure 1: selected publication PRISMA artwork" width="650"></a>
+
+The selected publication artwork is reproduced from the locally
+preserved October 25 slide export. The code-generated alternative is
+regenerated below but suppressed from the rendered page.
+
+
 ## PubMed search
 
 The figure used in the publication is a manually formatted version of
@@ -164,187 +173,19 @@ stopifnot(
 ## Supplementary Figure 1
 
 ``` r
-graphviz_lines <- function(x) {
-  paste(x, collapse = "\\n")
-}
-
-title_exclusion_lines <- paste0(
-  title_abstract_exclusions$reason,
-  " [",
-  title_abstract_exclusions$pmid,
-  "]"
-)
-
-full_text_exclusion_lines <- paste0(
-  full_text_exclusions$reason,
-  " [",
-  full_text_exclusions$pmid,
-  "]"
-)
-
-metabolomic_panels <- benchmark_studies |>
-  dplyr::filter(modality == "Metabolomics") |>
-  dplyr::transmute(label = paste0(study, " [", pmid, "]")) |>
-  dplyr::pull(label)
-
-proteomic_panels <- benchmark_studies |>
-  dplyr::filter(modality == "Proteomics") |>
-  dplyr::transmute(label = paste0(study, " [", pmid, "]")) |>
-  dplyr::pull(label)
-
-diagram_source <- sprintf(
-  "
-digraph prisma {
-  graph [
-    layout = dot,
-    rankdir = TB,
-    fontname = Arial,
-    nodesep = 0.25,
-    ranksep = 0.45,
-    splines = ortho
-  ]
-
-  node [
-    shape = box,
-    fontname = Arial,
-    fontsize = 13,
-    width = 3.2,
-    margin = 0.12
-  ]
-
-  edge [
-    arrowsize = 0.7,
-    color = black
-  ]
-
-  A [label = 'Records identified from PubMed\\n(n = %d)']
-  B [label = 'Duplicates removed\\n(n = %d)']
-  C [label = 'Records screened (title/abstract)\\n(n = %d)']
-  D [label = 'Records excluded\\n(n = %d)']
-  E [label = 'Reports sought for retrieval\\n(n = %d)']
-  F [label = 'Reports not retrieved\\n(n = %d)']
-  G [label = 'Reports assessed for eligibility\\n(n = %d)']
-  H [label = 'Reports excluded\\n(n = %d)']
-  I [label = 'Studies included in study inventory\\n(n = %d)', penwidth = 2]
-
-  A -> C -> E -> G -> I
-  A -> B
-  C -> D
-  E -> F
-  G -> H
-
-  {rank=same; A; B}
-  {rank=same; C; D}
-  {rank=same; E; F}
-  {rank=same; G; H}
-
-  node [
-    shape = box,
-    style = 'rounded,dashed,filled',
-    fillcolor = 'gray97',
-    fontsize = 11,
-    width = 4.6
-  ]
-
-  Search [label =
-    'Search strategy (PubMed; 31 December 2025)\\n\\nInclusion:\\nHuman Lyme disease studies\\nHost omics or biomarker studies\\nDiagnostic-classifier studies identified by title terms\\nEnglish-language articles (2000-2025)\\n\\nExclusion:\\nReviews, case reports, and comments\\nAnimal models\\nCSF-, urine-, or serology-only studies\\nBorrelia-only omics'
-  ]
-
-  TitleReasons [label =
-    'Excluded at title/abstract screening (n = %d)\\n\\n%s'
-  ]
-
-  FullTextReasons [label =
-    'Excluded after full-text review (n = %d)\\n\\n%s'
-  ]
-
-  Panels [label =
-    'Studies contributing benchmarking panels\\n\\nMetabolomics panels:\\n%s\\n\\nProteomic panels:\\n%s'
-  ]
-
-  {rank=same; Search; A}
-  {rank=same; D; TitleReasons}
-  {rank=same; H; FullTextReasons}
-  {rank=same; I; Panels}
-
-  node [
-    shape = plain,
-    style = '',
-    fillcolor = white,
-    fontsize = 10,
-    width = 0
-  ]
-
-  Footnote [label =
-    'Note: The publication figure was manually formatted from this code-generated diagram.\\nFlow counts and exclusion reasons are identical; only visual presentation differs.'
-  ]
-
-  I -> Footnote [style=invis, arrowhead=none]
-
-  edge [style=dashed, arrowhead=none, constraint=false, color=gray40]
-  Search -> A
-  D -> TitleReasons
-  H -> FullTextReasons
-  I -> Panels
-}
-  ",
-  length(identified_pmids),
-  length(duplicate_pmids),
-  length(identified_pmids) - length(duplicate_pmids),
-  nrow(title_abstract_exclusions),
-  length(identified_pmids) -
-    length(duplicate_pmids) -
-    nrow(title_abstract_exclusions),
-  length(not_retrieved_pmids),
-  length(identified_pmids) -
-    length(duplicate_pmids) -
-    nrow(title_abstract_exclusions) -
-    length(not_retrieved_pmids),
-  nrow(full_text_exclusions),
-  length(included_pmids),
-  nrow(title_abstract_exclusions),
-  graphviz_lines(title_exclusion_lines),
-  nrow(full_text_exclusions),
-  graphviz_lines(full_text_exclusion_lines),
-  graphviz_lines(metabolomic_panels),
-  graphviz_lines(proteomic_panels)
-)
-
-prisma_diagram <- DiagrammeR::grViz(diagram_source)
-
-svg_text <- DiagrammeRsvg::export_svg(prisma_diagram)
-
-figureS2 <- here::here("fig_s2_files", "figure_S01_literature_review_prisma_diagram.png")
-
-rsvg::rsvg_png(
-  charToRaw(svg_text),
-  file = figureS2,
-  width = 3900,
-  height = 2400
-)
-
-knitr::include_graphics(figureS2)
-```
-
-![](fig_s1_files/figure_S01_literature_review_prisma_diagram.png)
-
-``` r
 sessionInfo()
 ```
 
-    R version 4.4.1 (2024-06-14 ucrt)
+    R version 4.5.1 (2025-06-13 ucrt)
     Platform: x86_64-w64-mingw32/x64
-    Running under: Windows 11 x64 (build 22631)
+    Running under: Windows 11 x64 (build 26100)
 
     Matrix products: default
-
+      LAPACK version 3.12.1
 
     locale:
-    [1] LC_COLLATE=English_United States.utf8 
-    [2] LC_CTYPE=English_United States.utf8   
-    [3] LC_MONETARY=English_United States.utf8
-    [4] LC_NUMERIC=C                          
-    [5] LC_TIME=English_United States.utf8    
+    [1] C
+    system code page: 65001
 
     time zone: America/Los_Angeles
     tzcode source: internal
@@ -353,16 +194,17 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base     
 
     other attached packages:
-    [1] here_1.0.1        tibble_3.2.1      rsvg_2.6.0        DiagrammeRsvg_0.1
-    [5] DiagrammeR_1.0.11
+    [1] here_1.0.2        tibble_3.3.1      rsvg_2.7.0        DiagrammeRsvg_0.1
+    [5] DiagrammeR_1.0.12
 
     loaded via a namespace (and not attached):
-     [1] vctrs_0.6.5        httr_1.4.7         cli_3.6.3          knitr_1.49        
-     [5] rlang_1.1.4        xfun_0.48          png_0.1-8          generics_0.1.3    
-     [9] jsonlite_1.8.9     glue_1.8.0         rprojroot_2.0.4    V8_6.0.0          
-    [13] htmltools_0.5.8.1  XML_3.99-0.17      rmarkdown_2.29     evaluate_1.0.1    
-    [17] visNetwork_2.1.2   fastmap_1.2.0      yaml_2.3.10        lifecycle_1.0.4   
-    [21] compiler_4.4.1     dplyr_1.1.4        rentrez_1.2.3      RColorBrewer_1.1-3
-    [25] pkgconfig_2.0.3    htmlwidgets_1.6.4  Rcpp_1.0.13        rstudioapi_0.16.0 
-    [29] digest_0.6.37      R6_2.5.1           tidyselect_1.2.1   pillar_1.10.1     
-    [33] curl_5.2.1         magrittr_2.0.3     withr_3.0.2        tools_4.4.1       
+     [1] vctrs_0.7.3        httr_1.4.9         cli_3.6.6          knitr_1.52        
+     [5] rlang_1.3.0        xfun_0.61          otel_0.2.0         generics_0.1.4    
+     [9] jsonlite_2.0.0     glue_1.8.1         rprojroot_2.1.1    V8_8.2.0          
+    [13] htmltools_0.5.9    XML_3.99-0.25      rmarkdown_2.32     evaluate_1.0.5    
+    [17] visNetwork_2.1.4   fastmap_1.2.0      yaml_2.3.12        lifecycle_1.0.5   
+    [21] compiler_4.5.1     dplyr_1.2.1        rentrez_1.2.4      RColorBrewer_1.1-3
+    [25] pkgconfig_2.0.3    htmlwidgets_1.6.4  Rcpp_1.1.2         rstudioapi_0.19.0 
+    [29] digest_0.6.39      R6_2.6.1           tidyselect_1.2.1   pillar_1.11.1     
+    [33] curl_8.0.0         magrittr_2.0.5     withr_3.0.3        tools_4.5.1       
+
