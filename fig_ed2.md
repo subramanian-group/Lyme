@@ -1,6 +1,8 @@
 # Extended Data Figure 2
 
 
+
+
 ``` r
 features <- readxl::read_excel(
   community_wb_path,
@@ -61,7 +63,7 @@ membership_t1
 
 ``` r
 ggsave(
-  here::here("fig_s4_files", "figure_ED02a_interomic_community_sizes.png"),
+  here::here("fig_ed2_files", "figure_ED02a_interomic_community_sizes.png"),
   membership_t1,
   device = ragg::agg_png,
   width = 6,
@@ -275,7 +277,7 @@ community_network
 
 ``` r
 ggsave(
-  here::here("fig_s4_files", "figure_ED02b_interomic_community_network.png"),
+  here::here("fig_ed2_files", "figure_ED02b_interomic_community_network.png"),
   community_network,
   device = ragg::agg_png,
   width = 4,
@@ -384,7 +386,7 @@ dimnames(community_1_corrplot_p) <- list(
 )
 
 ragg::agg_png(
-  here::here("fig_s4_files", "figure_ED02c_community_member_correlation_matrix.png"),
+  here::here("fig_ed2_files", "figure_ED02c_community_member_correlation_matrix.png"),
   width = 4,
   height = 4,
   units = "in",
@@ -419,19 +421,17 @@ grDevices::dev.off() |> invisible()
 sessionInfo()
 ```
 
-    R version 4.4.1 (2024-06-14 ucrt)
+    R version 4.5.1 (2025-06-13 ucrt)
     Platform: x86_64-w64-mingw32/x64
-    Running under: Windows 11 x64 (build 22631)
+    Running under: Windows 11 x64 (build 26100)
 
     Matrix products: default
-
+      LAPACK version 3.12.1
 
     locale:
-    [1] LC_COLLATE=English_United States.utf8 
-    [2] LC_CTYPE=English_United States.utf8   
-    [3] LC_MONETARY=English_United States.utf8
-    [4] LC_NUMERIC=C                          
-    [5] LC_TIME=English_United States.utf8    
+    [1] LC_COLLATE=C                        LC_CTYPE=English_United States.utf8
+    [3] LC_MONETARY=C                       LC_NUMERIC=C                       
+    [5] LC_TIME=C                          
 
     time zone: America/Los_Angeles
     tzcode source: internal
@@ -440,28 +440,35 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base     
 
     other attached packages:
-     [1] ggforce_0.4.2    ggraph_2.2.2     igraph_2.0.3     corrplot_0.95   
-     [5] Hmisc_5.1-3      here_1.0.1       conflicted_1.2.0 lubridate_1.9.3 
-     [9] forcats_1.0.0    stringr_1.5.1    dplyr_1.1.4      purrr_1.0.2     
-    [13] readr_2.1.5      tidyr_1.3.1      tibble_3.2.1     ggplot2_4.0.0   
-    [17] tidyverse_2.0.0  readxl_1.4.3    
+     [1] ggforce_0.5.0    ggraph_2.2.2     igraph_2.3.4     corrplot_0.95   
+     [5] Hmisc_5.3-0      here_1.0.2       conflicted_1.2.0 lubridate_1.9.5 
+     [9] forcats_1.0.1    stringr_1.6.0    dplyr_1.2.1      purrr_1.2.2     
+    [13] readr_2.2.0      tidyr_1.3.2      tibble_3.3.1     ggplot2_4.0.3   
+    [17] tidyverse_2.0.0  readxl_1.5.0.1  
 
     loaded via a namespace (and not attached):
-     [1] gtable_0.3.6       xfun_0.48          htmlwidgets_1.6.4  ggrepel_0.9.5     
-     [5] tzdb_0.4.0         vctrs_0.6.5        tools_4.4.1        generics_0.1.3    
-     [9] parallel_4.4.1     cluster_2.1.6      pkgconfig_2.0.3    data.table_1.15.4 
-    [13] checkmate_2.3.2    RColorBrewer_1.1-3 S7_0.2.0           lifecycle_1.0.4   
-    [17] compiler_4.4.1     farver_2.1.2       textshaping_0.4.0  graphlayouts_1.1.1
-    [21] htmltools_0.5.8.1  yaml_2.3.10        htmlTable_2.4.3    Formula_1.2-5     
-    [25] crayon_1.5.3       pillar_1.10.1      MASS_7.3-60.2      cachem_1.1.0      
-    [29] viridis_0.6.5      rpart_4.1.23       tidyselect_1.2.1   digest_0.6.37     
-    [33] stringi_1.8.4      labeling_0.4.3     polyclip_1.10-7    rprojroot_2.0.4   
-    [37] fastmap_1.2.0      grid_4.4.1         colorspace_2.1-1   cli_3.6.3         
-    [41] magrittr_2.0.3     base64enc_0.1-3    tidygraph_1.3.1    foreign_0.8-86    
-    [45] withr_3.0.2        scales_1.4.0       backports_1.5.0    bit64_4.0.5       
-    [49] timechange_0.3.0   rmarkdown_2.29     bit_4.0.5          nnet_7.3-19       
-    [53] gridExtra_2.3      cellranger_1.1.0   ragg_1.3.2         hms_1.1.3         
-    [57] memoise_2.0.1      evaluate_1.0.1     knitr_1.49         viridisLite_0.4.2 
-    [61] rlang_1.1.4        Rcpp_1.0.13        glue_1.8.0         tweenr_2.0.3      
-    [65] vroom_1.6.5        rstudioapi_0.16.0  jsonlite_1.8.9     R6_2.5.1          
-    [69] systemfonts_1.1.0  fs_1.6.6          
+     [1] gtable_0.3.6        xfun_0.61           htmlwidgets_1.6.4  
+     [4] ggrepel_0.9.8       tzdb_0.5.0          vctrs_0.7.3        
+     [7] tools_4.5.1         generics_0.1.4      parallel_4.5.1     
+    [10] cluster_2.1.8.3     pkgconfig_2.0.3     data.table_1.18.6.1
+    [13] checkmate_2.3.4     RColorBrewer_1.1-3  S7_0.2.2           
+    [16] lifecycle_1.0.5     compiler_4.5.1      farver_2.1.2       
+    [19] textshaping_1.0.5   graphlayouts_1.2.5  htmltools_0.5.9    
+    [22] yaml_2.3.12         htmlTable_2.5.0     Formula_1.2-6      
+    [25] crayon_1.5.3        pillar_1.11.1       MASS_7.3-65        
+    [28] cachem_1.1.0        viridis_0.6.5       rpart_4.1.24       
+    [31] tidyselect_1.2.1    digest_0.6.39       stringi_1.8.9      
+    [34] labeling_0.4.3      polyclip_1.10-7     rprojroot_2.1.1    
+    [37] fastmap_1.2.0       grid_4.5.1          colorspace_2.1-3   
+    [40] cli_3.6.6           magrittr_2.0.5      base64enc_0.1-6    
+    [43] tidygraph_1.3.1     foreign_0.8-90      withr_3.0.3        
+    [46] scales_1.4.0        backports_1.5.1     bit64_4.8.6        
+    [49] timechange_0.4.0    rmarkdown_2.32      bit_4.6.0          
+    [52] otel_0.2.0          nnet_7.3-20         gridExtra_2.3.1    
+    [55] cellranger_1.1.0    ragg_1.5.2          hms_1.1.4          
+    [58] memoise_2.0.1       evaluate_1.0.5      knitr_1.52         
+    [61] viridisLite_0.4.3   rlang_1.3.0         Rcpp_1.1.2         
+    [64] glue_1.8.1          tweenr_2.0.3        vroom_1.7.1        
+    [67] rstudioapi_0.19.0   jsonlite_2.0.0      R6_2.6.1           
+    [70] systemfonts_1.3.2   fs_2.1.0
+

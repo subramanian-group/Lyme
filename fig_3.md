@@ -1049,19 +1049,17 @@ if (file.exists(roc_predictive_png)) {
 sessionInfo()
 ```
 
-    R version 4.4.1 (2024-06-14 ucrt)
+    R version 4.5.1 (2025-06-13 ucrt)
     Platform: x86_64-w64-mingw32/x64
-    Running under: Windows 11 x64 (build 22631)
+    Running under: Windows 11 x64 (build 26100)
 
     Matrix products: default
-
+      LAPACK version 3.12.1
 
     locale:
-    [1] LC_COLLATE=English_United States.utf8 
-    [2] LC_CTYPE=English_United States.utf8   
-    [3] LC_MONETARY=English_United States.utf8
-    [4] LC_NUMERIC=C                          
-    [5] LC_TIME=English_United States.utf8    
+    [1] LC_COLLATE=C                        LC_CTYPE=English_United States.utf8
+    [3] LC_MONETARY=C                       LC_NUMERIC=C                       
+    [5] LC_TIME=C                          
 
     time zone: America/Los_Angeles
     tzcode source: internal
@@ -1071,61 +1069,62 @@ sessionInfo()
     [8] base     
 
     other attached packages:
-     [1] datapasta_3.1.0       here_1.0.1            progress_1.2.3       
-     [4] matrixStats_1.4.1     e1071_1.7-16          glmmLasso_1.6.3      
-     [7] glmnet_4.1-10         caret_6.0-94          lattice_0.22-6       
-    [10] factoextra_1.0.7      UpSetR_1.4.0          VennDiagram_1.7.3    
-    [13] futile.logger_1.4.3   pheatmap_1.0.12       ComplexHeatmap_2.20.0
-    [16] impute_1.78.0         psych_2.4.6.26        lmerTest_3.2-1       
-    [19] lme4_2.0-1            Matrix_1.7-0          ragg_1.3.2           
-    [22] conflicted_1.2.0      ggplotify_0.1.2       ggpubr_0.6.0         
-    [25] Hmisc_5.1-3           RColorBrewer_1.1-3    camcorder_0.1.0      
-    [28] cowplot_1.1.3         patchwork_1.3.0       geomtextpath_0.1.4   
-    [31] ggnewscale_0.5.1      circlize_0.4.16       gghighlight_0.4.1    
-    [34] ggstance_0.3.7        ggrepel_0.9.5         readxl_1.4.3         
-    [37] lubridate_1.9.3       forcats_1.0.0         stringr_1.5.1        
-    [40] dplyr_1.1.4           purrr_1.0.2           readr_2.1.5          
-    [43] tidyr_1.3.1           tibble_3.2.1          ggplot2_4.0.0        
+     [1] datapasta_3.1.0       here_1.0.2            progress_1.2.3       
+     [4] matrixStats_1.5.0     e1071_1.7-17          glmmLasso_1.6.4      
+     [7] glmnet_5.1            caret_7.0-1           lattice_0.22-7       
+    [10] factoextra_2.2.0      UpSetR_1.4.1          VennDiagram_1.8.2    
+    [13] futile.logger_1.4.9   pheatmap_1.0.13       ComplexHeatmap_2.26.1
+    [16] impute_1.84.0         psych_2.6.9           lmerTest_3.2-1       
+    [19] lme4_2.0-6            Matrix_1.7-3          ragg_1.5.2           
+    [22] conflicted_1.2.0      ggplotify_0.1.3       ggpubr_1.0.0         
+    [25] Hmisc_5.3-0           RColorBrewer_1.1-3    camcorder_0.1.0      
+    [28] cowplot_1.2.0         patchwork_1.3.2       geomtextpath_0.2.0   
+    [31] ggnewscale_0.5.2      circlize_0.4.18       gghighlight_0.5.0    
+    [34] ggstance_0.3.7        ggrepel_0.9.8         readxl_1.5.0.1       
+    [37] lubridate_1.9.5       forcats_1.0.1         stringr_1.6.0        
+    [40] dplyr_1.2.1           purrr_1.2.2           readr_2.2.0          
+    [43] tidyr_1.3.2           tibble_3.3.1          ggplot2_4.0.3        
     [46] tidyverse_2.0.0      
 
     loaded via a namespace (and not attached):
-      [1] splines_4.4.1        cellranger_1.1.0     hardhat_1.4.0       
-      [4] pROC_1.18.5          rpart_4.1.23         lifecycle_1.0.4     
-      [7] Rdpack_2.6.4         rstatix_0.7.2        rprojroot_2.0.4     
-     [10] doParallel_1.0.17    vroom_1.6.5          globals_0.16.3      
-     [13] MASS_7.3-60.2        backports_1.5.0      magrittr_2.0.3      
-     [16] rmarkdown_2.29       yaml_2.3.10          gifski_1.12.0-2     
-     [19] minqa_1.2.8          abind_1.4-5          BiocGenerics_0.50.0 
-     [22] yulab.utils_0.1.7    nnet_7.3-19          ipred_0.9-15        
-     [25] lava_1.8.0           IRanges_2.38.1       S4Vectors_0.42.1    
-     [28] listenv_0.9.1        parallelly_1.38.0    svglite_2.1.3       
-     [31] codetools_0.2-20     tidyselect_1.2.1     shape_1.4.6.1       
-     [34] farver_2.1.2         stats4_4.4.1         base64enc_0.1-3     
-     [37] jsonlite_1.8.9       GetoptLong_1.0.5     Formula_1.2-5       
-     [40] survival_3.6-4       iterators_1.0.14     systemfonts_1.1.0   
-     [43] foreach_1.5.2        tools_4.4.1          Rcpp_1.0.13         
-     [46] glue_1.8.0           mnormt_2.1.1         prodlim_2024.06.25  
-     [49] gridExtra_2.3        xfun_0.48            withr_3.0.2         
-     [52] numDeriv_2016.8-1.1  formatR_1.14         fastmap_1.2.0       
-     [55] boot_1.3-30          digest_0.6.37        timechange_0.3.0    
-     [58] R6_2.5.1             gridGraphics_0.5-1   textshaping_0.4.0   
-     [61] colorspace_2.1-1     rsvg_2.6.0           generics_0.1.3      
-     [64] data.table_1.15.4    recipes_1.1.0        class_7.3-22        
-     [67] prettyunits_1.2.0    htmlwidgets_1.6.4    ModelMetrics_1.2.2.2
-     [70] pkgconfig_2.0.3      gtable_0.3.6         timeDate_4041.110   
-     [73] S7_0.2.0             htmltools_0.5.8.1    carData_3.0-5       
-     [76] clue_0.3-65          scales_1.4.0         png_0.1-8           
-     [79] gower_1.0.1          reformulas_0.4.3.1   knitr_1.49          
-     [82] lambda.r_1.2.4       rstudioapi_0.16.0    tzdb_0.4.0          
-     [85] reshape2_1.4.4       rjson_0.2.23         checkmate_2.3.2     
-     [88] nlme_3.1-164         nloptr_2.1.1         proxy_0.4-27        
-     [91] cachem_1.1.0         GlobalOptions_0.1.2  parallel_4.4.1      
-     [94] foreign_0.8-86       pillar_1.10.1        vctrs_0.6.5         
-     [97] car_3.1-2            cluster_2.1.6        htmlTable_2.4.3     
-    [100] evaluate_1.0.1       magick_2.8.4         cli_3.6.3           
-    [103] compiler_4.4.1       futile.options_1.0.1 rlang_1.1.4         
-    [106] crayon_1.5.3         future.apply_1.11.2  ggsignif_0.6.4      
-    [109] labeling_0.4.3       plyr_1.8.9           fs_1.6.6            
-    [112] stringi_1.8.4        pacman_0.5.1         hms_1.1.3           
-    [115] bit64_4.0.5          future_1.34.0        rbibutils_2.3       
-    [118] broom_1.0.6          memoise_2.0.1        bit_4.0.5           
+      [1] splines_4.5.1        cellranger_1.1.0     hardhat_1.4.3       
+      [4] pROC_1.19.1          rpart_4.1.24         lifecycle_1.0.5     
+      [7] Rdpack_2.6.6         rstatix_1.1.0        rprojroot_2.1.1     
+     [10] doParallel_1.0.17    vroom_1.7.1          globals_0.19.1      
+     [13] MASS_7.3-65          backports_1.5.1      magrittr_2.0.5      
+     [16] rmarkdown_2.32       yaml_2.3.12          otel_0.2.0          
+     [19] gifski_1.32.0-2      minqa_1.2.8          abind_1.4-8         
+     [22] BiocGenerics_0.56.0  yulab.utils_0.2.5    nnet_7.3-20         
+     [25] rappdirs_0.3.4       ipred_0.9-16         lava_1.9.3          
+     [28] IRanges_2.44.0       S4Vectors_0.48.1     listenv_1.0.0       
+     [31] parallelly_1.48.0    svglite_2.2.2        codetools_0.2-20    
+     [34] tidyselect_1.2.1     shape_1.4.6.1        farver_2.1.2        
+     [37] stats4_4.5.1         base64enc_0.1-6      jsonlite_2.0.0      
+     [40] GetoptLong_1.1.1     Formula_1.2-6        survival_3.8-3      
+     [43] iterators_1.0.14     systemfonts_1.3.2    foreach_1.5.2       
+     [46] tools_4.5.1          Rcpp_1.1.2           glue_1.8.1          
+     [49] mnormt_2.1.2         prodlim_2026.03.11   gridExtra_2.3.1     
+     [52] xfun_0.61            withr_3.0.3          numDeriv_2016.8-1.1 
+     [55] formatR_1.14         fastmap_1.2.0        boot_1.3-31         
+     [58] digest_0.6.39        timechange_0.4.0     R6_2.6.1            
+     [61] gridGraphics_0.5-1   textshaping_1.0.5    colorspace_2.1-3    
+     [64] rsvg_2.7.0           generics_0.1.4       data.table_1.18.6.1 
+     [67] recipes_1.4.0        class_7.3-23         prettyunits_1.2.0   
+     [70] htmlwidgets_1.6.4    ModelMetrics_1.2.2.2 pkgconfig_2.0.3     
+     [73] gtable_0.3.6         timeDate_4052.112    S7_0.2.2            
+     [76] htmltools_0.5.9      carData_3.0-6        clue_0.3-68         
+     [79] scales_1.4.0         png_0.1-9            gower_1.0.2         
+     [82] reformulas_0.4.4     knitr_1.52           lambda.r_1.2.4      
+     [85] rstudioapi_0.19.0    tzdb_0.5.0           reshape2_1.4.5      
+     [88] rjson_0.2.23         checkmate_2.3.4      nlme_3.1-168        
+     [91] nloptr_2.2.1         proxy_0.4-29         cachem_1.1.0        
+     [94] GlobalOptions_0.1.4  parallel_4.5.1       foreign_0.8-90      
+     [97] pillar_1.11.1        vctrs_0.7.3          car_3.1-5           
+    [100] cluster_2.1.8.3      htmlTable_2.5.0      evaluate_1.0.5      
+    [103] magick_2.9.1         cli_3.6.6            compiler_4.5.1      
+    [106] futile.options_1.0.1 rlang_1.3.0          crayon_1.5.3        
+    [109] future.apply_1.20.2  ggsignif_0.6.4       labeling_0.4.3      
+    [112] plyr_1.8.9           fs_2.1.0             stringi_1.8.9       
+    [115] pacman_0.5.1         hms_1.1.4            bit64_4.8.6         
+    [118] future_1.76.0        rbibutils_2.4.1      broom_1.0.13        
+    [121] memoise_2.0.1        bit_4.6.0           

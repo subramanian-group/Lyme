@@ -9,7 +9,7 @@ pacman::p_load(flowCore, SingleCellExperiment, flowStats,
                edgeR, limma, ComplexHeatmap, circlize, grid, ragg,
                systemfonts)
 
-dir.create("fig_s7_files", showWarnings = FALSE, recursive = TRUE)
+dir.create("fig_ed4_files", showWarnings = FALSE, recursive = TRUE)
 
 #functions
 gg_color_hue <- function(n) {
@@ -168,13 +168,13 @@ tcell[[3]] = plot_flow(sce = rep$tcell,
 tcell = ggarrange(plotlist = tcell,nrow = 1,common.legend = F,legend = 'top')
 p = ggarrange(mono,dcnk,bcell,tcell,ncol=1)
 
-figureS7a <- here::here(
-  "fig_s7_files",
+figureED4a <- here::here(
+  "fig_ed4_files",
   "figure_ED04a_representative_flow_cytometry_clusters.png"
 )
 
 ggsave(
-  figureS7a,
+  figureED4a,
   p,
   device = ragg::agg_png,
   width = 9,
@@ -184,7 +184,7 @@ ggsave(
   bg = "white"
 )
 
-knitr::include_graphics(figureS7a)
+knitr::include_graphics(figureED4a)
 ```
 
 ![](fig_ed4_files/figure_ED04a_representative_flow_cytometry_clusters.png)
@@ -458,7 +458,7 @@ make_cell_fun = function(p_values, threshold = 0.05) {
   }
 }
 
-output_file = file.path("fig_s7_files", "figure_ED04b_abx_naive_flow_differential_abundance_no35em.png")
+output_file = file.path("fig_ed4_files", "figure_ED04b_abx_naive_flow_differential_abundance_no35em.png")
 dir.create(dirname(output_file), recursive = TRUE, showWarnings = FALSE)
 dir.create(file.path("data", "intermediate", "flow_gating"), recursive = TRUE, showWarnings = FALSE)
 
@@ -540,19 +540,17 @@ knitr::include_graphics(output_file)
 sessionInfo()
 ```
 
-    R version 4.4.1 (2024-06-14 ucrt)
+    R version 4.5.1 (2025-06-13 ucrt)
     Platform: x86_64-w64-mingw32/x64
-    Running under: Windows 11 x64 (build 22631)
+    Running under: Windows 11 x64 (build 26100)
 
     Matrix products: default
-
+      LAPACK version 3.12.1
 
     locale:
-    [1] LC_COLLATE=English_United States.utf8 
-    [2] LC_CTYPE=English_United States.utf8   
-    [3] LC_MONETARY=English_United States.utf8
-    [4] LC_NUMERIC=C                          
-    [5] LC_TIME=English_United States.utf8    
+    [1] LC_COLLATE=C                        LC_CTYPE=English_United States.utf8
+    [3] LC_MONETARY=C                       LC_NUMERIC=C                       
+    [5] LC_TIME=C                          
 
     time zone: America/Los_Angeles
     tzcode source: internal
@@ -562,53 +560,53 @@ sessionInfo()
     [8] methods   base     
 
     other attached packages:
-     [1] systemfonts_1.1.0           ragg_1.3.2                 
-     [3] circlize_0.4.16             ComplexHeatmap_2.20.0      
-     [5] edgeR_4.2.2                 limma_3.60.4               
-     [7] rasterpdf_0.1.1             ggpubr_0.6.0               
-     [9] ggplot2_4.0.0               tibble_3.2.1               
-    [11] tidyr_1.3.1                 dplyr_1.1.4                
-    [13] flowStats_4.16.0            SingleCellExperiment_1.26.0
-    [15] SummarizedExperiment_1.34.0 Biobase_2.64.0             
-    [17] GenomicRanges_1.56.1        GenomeInfoDb_1.40.1        
-    [19] IRanges_2.38.1              S4Vectors_0.42.1           
-    [21] BiocGenerics_0.50.0         MatrixGenerics_1.16.0      
-    [23] matrixStats_1.4.1           flowCore_2.16.0            
+     [1] systemfonts_1.3.2           ragg_1.5.2                 
+     [3] circlize_0.4.18             ComplexHeatmap_2.26.1      
+     [5] edgeR_4.8.2                 limma_3.66.0               
+     [7] rasterpdf_0.1.1             ggpubr_1.0.0               
+     [9] ggplot2_4.0.3               tibble_3.3.1               
+    [11] tidyr_1.3.2                 dplyr_1.2.1                
+    [13] flowStats_4.22.0            SingleCellExperiment_1.32.0
+    [15] SummarizedExperiment_1.40.0 Biobase_2.70.0             
+    [17] GenomicRanges_1.62.1        Seqinfo_1.0.0              
+    [19] IRanges_2.44.0              S4Vectors_0.48.1           
+    [21] BiocGenerics_0.56.0         generics_0.1.4             
+    [23] MatrixGenerics_1.22.0       matrixStats_1.5.0          
+    [25] flowCore_2.22.1            
 
     loaded via a namespace (and not attached):
-      [1] RColorBrewer_1.1-3      jsonlite_1.8.9          shape_1.4.6.1          
-      [4] magrittr_2.0.3          magick_2.8.4            rainbow_3.8            
-      [7] farver_2.1.2            rmarkdown_2.29          GlobalOptions_0.1.2    
-     [10] zlibbioc_1.50.0         vctrs_0.6.5             RCurl_1.98-1.16        
-     [13] rstatix_0.7.2           htmltools_0.5.8.1       S4Arrays_1.4.1         
-     [16] broom_1.0.6             deSolve_1.40            SparseArray_1.4.8      
-     [19] hdrcde_3.4              pracma_2.4.4            KernSmooth_2.23-24     
-     [22] lifecycle_1.0.4         iterators_1.0.14        pkgconfig_2.0.3        
-     [25] Matrix_1.7-0            R6_2.5.1                fastmap_1.2.0          
-     [28] GenomeInfoDbData_1.2.12 clue_0.3-65             digest_0.6.37          
-     [31] colorspace_2.1-1        rprojroot_2.0.4         textshaping_0.4.0      
-     [34] labeling_0.4.3          cytolib_2.16.0          httr_1.4.7             
-     [37] abind_1.4-5             compiler_4.4.1          here_1.0.1             
-     [40] withr_3.0.2             doParallel_1.0.17       S7_0.2.0               
-     [43] backports_1.5.0         carData_3.0-5           hexbin_1.28.5          
-     [46] ggsignif_0.6.4          MASS_7.3-60.2           DelayedArray_0.30.1    
-     [49] rjson_0.2.23            corpcor_1.6.10          tools_4.4.1            
-     [52] rrcov_1.7-7             glue_1.8.0              IDPmisc_1.1.21         
-     [55] cluster_2.1.6           generics_0.1.3          gtable_0.3.6           
-     [58] fda_6.3.0               data.table_1.15.4       car_3.1-2              
-     [61] XVector_0.44.0          foreach_1.5.2           pillar_1.10.1          
-     [64] robustbase_0.99-4-1     splines_4.4.1           lattice_0.22-6         
-     [67] deldir_2.0-4            ks_1.14.3               RProtoBufLib_2.16.0    
-     [70] tidyselect_1.2.1        locfit_1.5-9.10         fds_1.8                
-     [73] knitr_1.49              gridExtra_2.3           flowWorkspace_4.16.0   
-     [76] xfun_0.48               statmod_1.5.0           DEoptimR_1.1-3-1       
-     [79] UCSC.utils_1.0.0        ncdfFlow_2.50.0         yaml_2.3.10            
-     [82] pacman_0.5.1            evaluate_1.0.1          codetools_0.2-20       
-     [85] interp_1.1-6            Rgraphviz_2.48.0        graph_1.82.0           
-     [88] cli_3.6.3               flowViz_1.68.0          Rcpp_1.0.13            
-     [91] png_0.1-8               XML_3.99-0.17           parallel_4.4.1         
-     [94] mclust_6.1.1            latticeExtra_0.6-30     jpeg_0.1-10            
-     [97] bitops_1.0-8            mvtnorm_1.2-6           scales_1.4.0           
-    [100] pcaPP_2.0-5             purrr_1.0.2             crayon_1.5.3           
-    [103] GetoptLong_1.0.5        rlang_1.1.4             cowplot_1.1.3          
-    [106] mnormt_2.1.1           
+      [1] RColorBrewer_1.1-3   jsonlite_2.0.0       shape_1.4.6.1       
+      [4] magrittr_2.0.5       magick_2.9.1         rainbow_3.8         
+      [7] farver_2.1.2         rmarkdown_2.32       GlobalOptions_0.1.4 
+     [10] vctrs_0.7.3          RCurl_1.98-1.20      rstatix_1.1.0       
+     [13] htmltools_0.5.9      S4Arrays_1.10.1      broom_1.0.13        
+     [16] deSolve_1.42         SparseArray_1.10.10  Formula_1.2-6       
+     [19] hdrcde_3.5.0         pracma_2.4.6         KernSmooth_2.23-26  
+     [22] lifecycle_1.0.5      iterators_1.0.14     pkgconfig_2.0.3     
+     [25] Matrix_1.7-3         R6_2.6.1             fastmap_1.2.0       
+     [28] clue_0.3-68          digest_0.6.39        colorspace_2.1-3    
+     [31] rprojroot_2.1.1      textshaping_1.0.5    labeling_0.4.3      
+     [34] cytolib_2.22.0       abind_1.4-8          compiler_4.5.1      
+     [37] here_1.0.2           withr_3.0.3          doParallel_1.0.17   
+     [40] S7_0.2.2             backports_1.5.1      carData_3.0-6       
+     [43] hexbin_1.28.6        ggsignif_0.6.4       MASS_7.3-65         
+     [46] DelayedArray_0.36.1  rjson_0.2.23         corpcor_1.6.10      
+     [49] tools_4.5.1          rrcov_1.7-7          otel_0.2.0          
+     [52] glue_1.8.1           IDPmisc_1.1.21       cluster_2.1.8.3     
+     [55] gtable_0.3.6         fda_6.3.0            data.table_1.18.6.1 
+     [58] car_3.1-5            XVector_0.50.0       foreach_1.5.2       
+     [61] pillar_1.11.1        robustbase_0.99-7    splines_4.5.1       
+     [64] lattice_0.22-7       deldir_2.0-4         ks_1.15.3           
+     [67] RProtoBufLib_2.22.0  tidyselect_1.2.1     locfit_1.5-9.12     
+     [70] fds_1.9              knitr_1.52           gridExtra_2.3.1     
+     [73] flowWorkspace_4.22.1 xfun_0.61            statmod_1.5.2       
+     [76] DEoptimR_1.2-2       ncdfFlow_2.56.0      yaml_2.3.12         
+     [79] pacman_0.5.1         evaluate_1.0.5       codetools_0.2-20    
+     [82] interp_1.1-6         Rgraphviz_2.54.0     graph_1.88.1        
+     [85] cli_3.6.6            flowViz_1.74.0       Rcpp_1.1.2          
+     [88] png_0.1-9            XML_3.99-0.25        parallel_4.5.1      
+     [91] mclust_6.1.3         latticeExtra_0.6-31  jpeg_0.1-11         
+     [94] bitops_1.1-0         mvtnorm_1.4-2        scales_1.4.0        
+     [97] pcaPP_2.0-5          purrr_1.2.2          crayon_1.5.3        
+    [100] GetoptLong_1.1.1     rlang_1.3.0          cowplot_1.2.0       
+    [103] mnormt_2.1.2        

@@ -1,6 +1,8 @@
 # Supplementary Figure 2
 
 
+
+
 ## Load Functions
 
 ``` r
@@ -572,7 +574,7 @@ fever_pca <- ggarrange(fever_pca_lhs, fever_pca_rhs,
                       )
 
 ggsave(
-  here::here("fig_s3_files", "figure_S02a_fever_associated_protein_pca.png"),
+  here::here("fig_s2_files", "figure_S02a_fever_associated_protein_pca.png"),
   fever_pca,
   device = ragg::agg_png,
   width = 7,
@@ -755,11 +757,11 @@ em_burden_pca <- cowplot::plot_grid(
 em_burden_pca
 ```
 
-![](fig_s2_files/figure-commonmark/figureS3b_em_burden_pca-1.png)
+![](fig_s2_files/figure-commonmark/figureS2b_em_burden_pca-1.png)
 
 ``` r
 ggsave(
-  here::here("fig_s3_files", "figure_S02b_em_burden_protein_pca.png"),
+  here::here("fig_s2_files", "figure_S02b_em_burden_protein_pca.png"),
   em_burden_pca,
   device = ragg::agg_png,
   width = 3,
@@ -936,11 +938,11 @@ coinfection_pca <- cowplot::plot_grid(
 coinfection_pca
 ```
 
-![](fig_s2_files/figure-commonmark/figureS3c_coinfection_pca-1.png)
+![](fig_s2_files/figure-commonmark/figureS2c_coinfection_pca-1.png)
 
 ``` r
 ggsave(
-  here::here("fig_s3_files", "figure_S02c_coinfection_protein_pca.png"),
+  here::here("fig_s2_files", "figure_S02c_coinfection_protein_pca.png"),
   coinfection_pca,
   device = ragg::agg_png,
   width = 3,
@@ -955,19 +957,17 @@ ggsave(
 sessionInfo()
 ```
 
-    R version 4.4.1 (2024-06-14 ucrt)
+    R version 4.5.1 (2025-06-13 ucrt)
     Platform: x86_64-w64-mingw32/x64
-    Running under: Windows 11 x64 (build 22631)
+    Running under: Windows 11 x64 (build 26100)
 
     Matrix products: default
-
+      LAPACK version 3.12.1
 
     locale:
-    [1] LC_COLLATE=English_United States.utf8 
-    [2] LC_CTYPE=English_United States.utf8   
-    [3] LC_MONETARY=English_United States.utf8
-    [4] LC_NUMERIC=C                          
-    [5] LC_TIME=English_United States.utf8    
+    [1] LC_COLLATE=C                        LC_CTYPE=English_United States.utf8
+    [3] LC_MONETARY=C                       LC_NUMERIC=C                       
+    [5] LC_TIME=C                          
 
     time zone: America/Los_Angeles
     tzcode source: internal
@@ -977,45 +977,45 @@ sessionInfo()
     [8] base     
 
     other attached packages:
-     [1] SummarizedExperiment_1.34.0 Biobase_2.64.0             
-     [3] GenomicRanges_1.56.1        GenomeInfoDb_1.40.1        
-     [5] IRanges_2.38.1              S4Vectors_0.42.1           
-     [7] BiocGenerics_0.50.0         MatrixGenerics_1.16.0      
-     [9] matrixStats_1.4.1           edgeR_4.2.2                
-    [11] limma_3.60.4                factoextra_1.0.7           
-    [13] ggnewscale_0.5.1            ggpubr_0.6.0               
-    [15] ggrepel_0.9.5               lubridate_1.9.3            
-    [17] forcats_1.0.0               stringr_1.5.1              
-    [19] dplyr_1.1.4                 purrr_1.0.2                
-    [21] readr_2.1.5                 tidyr_1.3.1                
-    [23] tibble_3.2.1                ggplot2_4.0.0              
-    [25] tidyverse_2.0.0            
+     [1] SummarizedExperiment_1.40.0 Biobase_2.70.0             
+     [3] GenomicRanges_1.62.1        Seqinfo_1.0.0              
+     [5] IRanges_2.44.0              S4Vectors_0.48.1           
+     [7] BiocGenerics_0.56.0         generics_0.1.4             
+     [9] MatrixGenerics_1.22.0       matrixStats_1.5.0          
+    [11] edgeR_4.8.2                 limma_3.66.0               
+    [13] factoextra_2.2.0            ggnewscale_0.5.2           
+    [15] ggpubr_1.0.0                ggrepel_0.9.8              
+    [17] lubridate_1.9.5             forcats_1.0.1              
+    [19] stringr_1.6.0               dplyr_1.2.1                
+    [21] purrr_1.2.2                 readr_2.2.0                
+    [23] tidyr_1.3.2                 tibble_3.3.1               
+    [25] ggplot2_4.0.3               tidyverse_2.0.0            
 
     loaded via a namespace (and not attached):
-     [1] DBI_1.2.3               conflicted_1.2.0        rlang_1.1.4            
-     [4] magrittr_2.0.3          compiler_4.4.1          RSQLite_2.3.7          
-     [7] systemfonts_1.1.0       png_0.1-8               vctrs_0.6.5            
-    [10] pkgconfig_2.0.3         crayon_1.5.3            fastmap_1.2.0          
-    [13] backports_1.5.0         XVector_0.44.0          labeling_0.4.3         
-    [16] rmarkdown_2.29          tzdb_0.4.0              UCSC.utils_1.0.0       
-    [19] ragg_1.3.2              bit_4.0.5               xfun_0.48              
-    [22] zlibbioc_1.50.0         cachem_1.1.0            jsonlite_1.8.9         
-    [25] blob_1.2.4              DelayedArray_0.30.1     broom_1.0.6            
-    [28] R6_2.5.1                stringi_1.8.4           RColorBrewer_1.1-3     
-    [31] car_3.1-2               Rcpp_1.0.13             knitr_1.49             
-    [34] pacman_0.5.1            Matrix_1.7-0            timechange_0.3.0       
-    [37] tidyselect_1.2.1        abind_1.4-5             yaml_2.3.10            
-    [40] lattice_0.22-6          withr_3.0.2             KEGGREST_1.44.1        
-    [43] S7_0.2.0                evaluate_1.0.1          gridGraphics_0.5-1     
-    [46] Biostrings_2.72.1       pillar_1.10.1           carData_3.0-5          
-    [49] generics_0.1.3          rprojroot_2.0.4         hms_1.1.3              
-    [52] scales_1.4.0            glue_1.8.0              tools_4.4.1            
-    [55] locfit_1.5-9.10         ggsignif_0.6.4          fs_1.6.6               
-    [58] cowplot_1.1.3           grid_4.4.1              AnnotationDbi_1.66.0   
-    [61] GenomeInfoDbData_1.2.12 cli_3.6.3               textshaping_0.4.0      
-    [64] S4Arrays_1.4.1          gtable_0.3.6            rstatix_0.7.2          
-    [67] yulab.utils_0.1.7       digest_0.6.37           SparseArray_1.4.8      
-    [70] ggplotify_0.1.2         org.Hs.eg.db_3.19.1     farver_2.1.2           
-    [73] memoise_2.0.1           htmltools_0.5.8.1       lifecycle_1.0.4        
-    [76] httr_1.4.7              here_1.0.1              statmod_1.5.0          
-    [79] bit64_4.0.5            
+     [1] DBI_1.3.0            conflicted_1.2.0     rlang_1.3.0         
+     [4] magrittr_2.0.5       otel_0.2.0           compiler_4.5.1      
+     [7] RSQLite_3.53.3       systemfonts_1.3.2    png_0.1-9           
+    [10] vctrs_0.7.3          pkgconfig_2.0.3      crayon_1.5.3        
+    [13] fastmap_1.2.0        backports_1.5.1      XVector_0.50.0      
+    [16] labeling_0.4.3       rmarkdown_2.32       tzdb_0.5.0          
+    [19] ragg_1.5.2           bit_4.6.0            xfun_0.61           
+    [22] cachem_1.1.0         jsonlite_2.0.0       blob_1.3.0          
+    [25] DelayedArray_0.36.1  broom_1.0.13         R6_2.6.1            
+    [28] stringi_1.8.9        RColorBrewer_1.1-3   car_3.1-5           
+    [31] Rcpp_1.1.2           knitr_1.52           pacman_0.5.1        
+    [34] Matrix_1.7-3         timechange_0.4.0     tidyselect_1.2.1    
+    [37] abind_1.4-8          yaml_2.3.12          lattice_0.22-7      
+    [40] withr_3.0.3          KEGGREST_1.50.0      S7_0.2.2            
+    [43] evaluate_1.0.5       gridGraphics_0.5-1   Biostrings_2.78.0   
+    [46] pillar_1.11.1        carData_3.0-6        rprojroot_2.1.1     
+    [49] hms_1.1.4            scales_1.4.0         glue_1.8.1          
+    [52] tools_4.5.1          locfit_1.5-9.12      ggsignif_0.6.4      
+    [55] fs_2.1.0             cowplot_1.2.0        grid_4.5.1          
+    [58] AnnotationDbi_1.72.0 Formula_1.2-6        cli_3.6.6           
+    [61] rappdirs_0.3.4       textshaping_1.0.5    S4Arrays_1.10.1     
+    [64] gtable_0.3.6         rstatix_1.1.0        yulab.utils_0.2.5   
+    [67] digest_0.6.39        SparseArray_1.10.10  ggplotify_0.1.3     
+    [70] org.Hs.eg.db_3.22.0  farver_2.1.2         memoise_2.0.1       
+    [73] htmltools_0.5.9      lifecycle_1.0.5      httr_1.4.9          
+    [76] here_1.0.2           statmod_1.5.2        bit64_4.8.6
+

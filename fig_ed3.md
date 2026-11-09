@@ -1,6 +1,8 @@
 # Extended Data Figure 3
 
 
+
+
 ## Processed figure input
 
 ``` r
@@ -145,7 +147,7 @@ published panels and rerun the nested cross-validation analysis from the
 underlying assay objects, render with:
 
 ``` text
-quarto render fig_s5.qmd -P run_full_refit:true
+quarto render fig_ed3.qmd -P run_full_refit:true
 ```
 
 ``` r
@@ -1561,7 +1563,7 @@ p_paired <- ggplot(plot_data_paired, aes(x = type_position, y = auc)) +
   )
 
 panel_a_file <- here::here(
-  "fig_s5_files",
+  "fig_ed3_files",
   "figure_ED03a_published_panel_classifier_benchmark.png"
 )
 
@@ -1637,7 +1639,7 @@ p_bench <- ggplot(plot_data_bench, aes(x = model_label, y = auc)) +
   )
 
 panel_b_file <- here::here(
-  "fig_s5_files",
+  "fig_ed3_files",
   "figure_ED03b_analyte_universe_classifier_benchmark.png"
 )
 
@@ -1656,19 +1658,17 @@ ggsave(
 sessionInfo()
 ```
 
-    R version 4.4.1 (2024-06-14 ucrt)
+    R version 4.5.1 (2025-06-13 ucrt)
     Platform: x86_64-w64-mingw32/x64
-    Running under: Windows 11 x64 (build 22631)
+    Running under: Windows 11 x64 (build 26100)
 
     Matrix products: default
-
+      LAPACK version 3.12.1
 
     locale:
-    [1] LC_COLLATE=English_United States.utf8 
-    [2] LC_CTYPE=English_United States.utf8   
-    [3] LC_MONETARY=English_United States.utf8
-    [4] LC_NUMERIC=C                          
-    [5] LC_TIME=English_United States.utf8    
+    [1] LC_COLLATE=C                        LC_CTYPE=English_United States.utf8
+    [3] LC_MONETARY=C                       LC_NUMERIC=C                       
+    [5] LC_TIME=C                          
 
     time zone: America/Los_Angeles
     tzcode source: internal
@@ -1677,16 +1677,17 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base     
 
     other attached packages:
-    [1] forcats_1.0.0 ggplot2_4.0.0 tibble_3.2.1  dplyr_1.1.4   here_1.0.1   
+    [1] forcats_1.0.1 ggplot2_4.0.3 tibble_3.3.1  dplyr_1.2.1   here_1.0.2   
 
     loaded via a namespace (and not attached):
-     [1] gtable_0.3.6       jsonlite_1.8.9     compiler_4.4.1     tidyselect_1.2.1  
-     [5] systemfonts_1.1.0  scales_1.4.0       textshaping_0.4.0  yaml_2.3.10       
-     [9] fastmap_1.2.0      R6_2.5.1           labeling_0.4.3     generics_0.1.3    
-    [13] knitr_1.49         conflicted_1.2.0   rprojroot_2.0.4    pillar_1.10.1     
-    [17] RColorBrewer_1.1-3 rlang_1.1.4        cachem_1.1.0       xfun_0.48         
-    [21] S7_0.2.0           viridisLite_0.4.2  memoise_2.0.1      cli_3.6.3         
-    [25] withr_3.0.2        magrittr_2.0.3     digest_0.6.37      grid_4.4.1        
-    [29] rstudioapi_0.16.0  lifecycle_1.0.4    vctrs_0.6.5        evaluate_1.0.1    
-    [33] glue_1.8.0         farver_2.1.2       ragg_1.3.2         rmarkdown_2.29    
-    [37] tools_4.4.1        pkgconfig_2.0.3    htmltools_0.5.8.1 
+     [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.5.1     tidyselect_1.2.1  
+     [5] textshaping_1.0.5  systemfonts_1.3.2  scales_1.4.0       yaml_2.3.12       
+     [9] fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+    [13] knitr_1.52         conflicted_1.2.0   rprojroot_2.1.1    pillar_1.11.1     
+    [17] RColorBrewer_1.1-3 rlang_1.3.0        cachem_1.1.0       xfun_0.61         
+    [21] S7_0.2.2           otel_0.2.0         viridisLite_0.4.3  memoise_2.0.1     
+    [25] cli_3.6.6          withr_3.0.3        magrittr_2.0.5     digest_0.6.39     
+    [29] grid_4.5.1         lifecycle_1.0.5    vctrs_0.7.3        evaluate_1.0.5    
+    [33] glue_1.8.1         farver_2.1.2       ragg_1.5.2         rmarkdown_2.32    
+    [37] tools_4.5.1        pkgconfig_2.0.3    htmltools_0.5.9
+

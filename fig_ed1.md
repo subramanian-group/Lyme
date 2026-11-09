@@ -1,6 +1,8 @@
 # Extended Data Figure 1
 
 
+
+
 ## Load Functions
 
 ``` r
@@ -548,11 +550,11 @@ patient_count_heatmap <- local({
 patient_count_heatmap
 ```
 
-![](fig_ed1_files/figure-commonmark/figureS1a_patient_count_heatmap-1.png)
+![](fig_ed1_files/figure-commonmark/figureED1a_patient_count_heatmap-1.png)
 
 ``` r
 ggsave(
-  here::here("fig_s1_files", "figure_ED01a_assay_sample_availability_heatmap.png"),
+  here::here("fig_ed1_files", "figure_ED01a_assay_sample_availability_heatmap.png"),
   patient_count_heatmap,
   device = ragg::agg_png,
   width = 3,
@@ -622,11 +624,11 @@ prior_antibiotic_exposure <- data$sampleData |>
 prior_antibiotic_exposure
 ```
 
-![](fig_ed1_files/figure-commonmark/figureS1b_prior_antibiotic_exposure-1.png)
+![](fig_ed1_files/figure-commonmark/figureED1b_prior_antibiotic_exposure-1.png)
 
 ``` r
 ggsave(
-  here::here("fig_s1_files", "figure_ED01b_prior_antibiotic_exposure_histogram.png"),
+  here::here("fig_ed1_files", "figure_ED01b_prior_antibiotic_exposure_histogram.png"),
   prior_antibiotic_exposure,
   device = ragg::agg_png,
   width = 2,
@@ -662,7 +664,7 @@ data$treatmentData <- data$treatmentData[samples_without_35EM, , drop = FALSE]
 data$olinkNew <- data$olinkNew[samples_without_35EM, , drop = FALSE]
 data$olinkNewFail <- data$olinkNewFail[samples_without_35EM, , drop = FALSE]
 
-# Match the original Olink preprocessing used for the S1B-C volcano plots.
+# Match the original Olink preprocessing used for the Extended Data Figure 1b-c volcano plots.
 Inflammation = data$assayData[, data$featureData$panel == "Inflammation"]
 ImmuneResponse = data$assayData[, data$featureData$panel == "ImmuneResponse"]
 Inflammation = Inflammation[apply(Inflammation, 1, function(x) sum(is.na(x)) == 0), ]
@@ -868,11 +870,11 @@ naive
 ![Volcano plots showing limma differential expression results of AB
 naive patients and controls at T1-4. The eight most significant proteins
 are labeled. Blue dots indicate proteins significant at
-p\<0.05.](fig_ed1_files/figure-commonmark/figureS1c_naive_control_volcano-1.png)
+p\<0.05.](fig_ed1_files/figure-commonmark/figureED1c_naive_control_volcano-1.png)
 
 ``` r
 ggsave(
-  here::here("fig_s1_files", "figure_ED01c_abx_naive_patient_control_volcano.png"),
+  here::here("fig_ed1_files", "figure_ED01c_abx_naive_patient_control_volcano.png"),
   naive,
   device = ragg::agg_png,
   width = 4,
@@ -978,11 +980,11 @@ both
 naive and treated patients and controls at T1. The eight most
 significant proteins are labeled. Blue dots indicate proteins
 significant at
-p\<0.05.](fig_ed1_files/figure-commonmark/figureS1d_naive_treated_control_volcano-1.png)
+p\<0.05.](fig_ed1_files/figure-commonmark/figureED1d_naive_treated_control_volcano-1.png)
 
 ``` r
 ggsave(
-  here::here("fig_s1_files", "figure_ED01d_abx_naive_treated_control_volcano.png"),
+  here::here("fig_ed1_files", "figure_ED01d_abx_naive_treated_control_volcano.png"),
   both,
   device = ragg::agg_png,
   width = 4,
@@ -1015,10 +1017,10 @@ LAMP3_spaghetti <- dat |>
   coord_cartesian(xlim = c(0, 400)) +
   theme_minimal(base_size = 10)
 
-figureS1e <- here::here("fig_s1_files", "figure_ED01e_lamp3_longitudinal_trajectory.png")
+figureED1e <- here::here("fig_ed1_files", "figure_ED01e_lamp3_longitudinal_trajectory.png")
 
 ragg::agg_png(
-  filename = figureS1e,
+  filename = figureED1e,
   width = 2.83,
   height = 1.75,
   units = "in",
@@ -1030,7 +1032,7 @@ print(LAMP3_spaghetti)
 
 grDevices::dev.off() |> invisible()
 
-knitr::include_graphics(figureS1e)
+knitr::include_graphics(figureED1e)
 ```
 
 ![](fig_ed1_files/figure_ED01e_lamp3_longitudinal_trajectory.png)
@@ -1161,11 +1163,11 @@ theme(
 slow_fast_lines
 ```
 
-![](fig_ed1_files/figure-commonmark/figureS1f_slow_fast_lines-1.png)
+![](fig_ed1_files/figure-commonmark/figureED1f_slow_fast_lines-1.png)
 
 ``` r
 ggsave(
-  here::here("fig_s1_files", "figure_ED01f_fast_slow_protein_loess_trajectories.png"),
+  here::here("fig_ed1_files", "figure_ED01f_fast_slow_protein_loess_trajectories.png"),
   slow_fast_lines,
   device = ragg::agg_png,
   width = 3.8,
@@ -1600,13 +1602,13 @@ olink_roc <- ggplot(roc_plot, aes(x = FPR, y = TPR, group = type, col = type)) +
 olink_roc
 ```
 
-![](fig_ed1_files/figure-commonmark/figureS1g_olink_roc-1.png)
+![](fig_ed1_files/figure-commonmark/figureED1g_olink_roc-1.png)
 
 ``` r
-figureS1g <- here::here("fig_s1_files", "figure_ED01g_olink_lasso_roc_curves.png")
+figureED1g <- here::here("fig_ed1_files", "figure_ED01g_olink_lasso_roc_curves.png")
 
 ggsave(
-  figureS1g,
+  figureED1g,
   olink_roc,
   device = ragg::agg_png,
   width = 3.9,
@@ -1615,7 +1617,7 @@ ggsave(
   dpi = 600
 )
 
-knitr::include_graphics(figureS1g)
+knitr::include_graphics(figureED1g)
 ```
 
 ![](fig_ed1_files/figure_ED01g_olink_lasso_roc_curves.png)
@@ -1624,19 +1626,17 @@ knitr::include_graphics(figureS1g)
 sessionInfo()
 ```
 
-    R version 4.4.1 (2024-06-14 ucrt)
+    R version 4.5.1 (2025-06-13 ucrt)
     Platform: x86_64-w64-mingw32/x64
-    Running under: Windows 11 x64 (build 22631)
+    Running under: Windows 11 x64 (build 26100)
 
     Matrix products: default
-
+      LAPACK version 3.12.1
 
     locale:
-    [1] LC_COLLATE=English_United States.utf8 
-    [2] LC_CTYPE=English_United States.utf8   
-    [3] LC_MONETARY=English_United States.utf8
-    [4] LC_NUMERIC=C                          
-    [5] LC_TIME=English_United States.utf8    
+    [1] LC_COLLATE=C                        LC_CTYPE=English_United States.utf8
+    [3] LC_MONETARY=C                       LC_NUMERIC=C                       
+    [5] LC_TIME=C                          
 
     time zone: America/Los_Angeles
     tzcode source: internal
@@ -1646,67 +1646,70 @@ sessionInfo()
     [8] base     
 
     other attached packages:
-     [1] progress_1.2.3         glmnet_4.1-10          Matrix_1.7-0          
-     [4] caret_6.0-94           lattice_0.22-6         sva_3.52.0            
-     [7] BiocParallel_1.38.0    genefilter_1.86.0      mgcv_1.9-3            
-    [10] nlme_3.1-164           ggrepel_0.9.5          ggraph_2.2.2          
-    [13] Hmisc_5.1-3            clusterProfiler_4.12.6 ComplexHeatmap_2.20.0 
-    [16] limma_3.60.4           patchwork_1.3.0        lubridate_1.9.3       
-    [19] forcats_1.0.0          stringr_1.5.1          dplyr_1.1.4           
-    [22] purrr_1.0.2            readr_2.1.5            tidyr_1.3.1           
-    [25] tibble_3.2.1           ggplot2_4.0.0          tidyverse_2.0.0       
+     [1] progress_1.2.3         glmnet_5.1             Matrix_1.7-3          
+     [4] caret_7.0-1            lattice_0.22-7         sva_3.58.0            
+     [7] BiocParallel_1.44.0    genefilter_1.92.0      mgcv_1.9-3            
+    [10] nlme_3.1-168           ggrepel_0.9.8          ggraph_2.2.2          
+    [13] Hmisc_5.3-0            clusterProfiler_4.18.4 ComplexHeatmap_2.26.1 
+    [16] limma_3.66.0           patchwork_1.3.2        lubridate_1.9.5       
+    [19] forcats_1.0.1          stringr_1.6.0          dplyr_1.2.1           
+    [22] purrr_1.2.2            readr_2.2.0            tidyr_1.3.2           
+    [25] tibble_3.3.1           ggplot2_4.0.3          tidyverse_2.0.0       
 
     loaded via a namespace (and not attached):
-      [1] splines_4.4.1           ggplotify_0.1.2         R.oo_1.27.0            
-      [4] polyclip_1.10-7         hardhat_1.4.0           pROC_1.18.5            
-      [7] XML_3.99-0.17           rpart_4.1.23            lifecycle_1.0.4        
-     [10] httr2_1.0.5             rprojroot_2.0.4         edgeR_4.2.2            
-     [13] doParallel_1.0.17       vroom_1.6.5             globals_0.16.3         
-     [16] MASS_7.3-60.2           backports_1.5.0         magrittr_2.0.3         
-     [19] rmarkdown_2.29          yaml_2.3.10             cowplot_1.1.3          
-     [22] DBI_1.2.3               RColorBrewer_1.1-3      zlibbioc_1.50.0        
-     [25] R.utils_2.12.3          BiocGenerics_0.50.0     yulab.utils_0.1.7      
-     [28] nnet_7.3-19             tweenr_2.0.3            rappdirs_0.3.3         
-     [31] ipred_0.9-15            circlize_0.4.16         lava_1.8.0             
-     [34] GenomeInfoDbData_1.2.12 IRanges_2.38.1          S4Vectors_0.42.1       
-     [37] enrichplot_1.24.4       listenv_0.9.1           tidytree_0.4.6         
-     [40] annotate_1.80.0         parallelly_1.38.0       commonmark_1.9.1       
-     [43] codetools_0.2-20        xml2_1.3.6              ggtext_0.1.2           
-     [46] DOSE_3.30.5             ggforce_0.4.2           tidyselect_1.2.1       
-     [49] shape_1.4.6.1           aplot_0.2.3             UCSC.utils_1.0.0       
-     [52] farver_2.1.2            viridis_0.6.5           matrixStats_1.4.1      
-     [55] stats4_4.4.1            base64enc_0.1-3         jsonlite_1.8.9         
-     [58] GetoptLong_1.0.5        tidygraph_1.3.1         Formula_1.2-5          
-     [61] survival_3.6-4          iterators_1.0.14        systemfonts_1.1.0      
-     [64] foreach_1.5.2           tools_4.4.1             ragg_1.3.2             
-     [67] treeio_1.28.0           Rcpp_1.0.13             glue_1.8.0             
-     [70] prodlim_2024.06.25      gridExtra_2.3           here_1.0.1             
-     [73] xfun_0.48               qvalue_2.36.0           MatrixGenerics_1.16.0  
-     [76] GenomeInfoDb_1.40.1     withr_3.0.2             fastmap_1.2.0          
-     [79] digest_0.6.37           timechange_0.3.0        R6_2.5.1               
-     [82] gridGraphics_0.5-1      textshaping_0.4.0       colorspace_2.1-1       
-     [85] GO.db_3.19.1            markdown_1.13           RSQLite_2.3.7          
-     [88] R.methodsS3_1.8.2       generics_0.1.3          data.table_1.15.4      
-     [91] recipes_1.1.0           class_7.3-22            prettyunits_1.2.0      
-     [94] graphlayouts_1.1.1      httr_1.4.7              htmlwidgets_1.6.4      
-     [97] scatterpie_0.2.4        ModelMetrics_1.2.2.2    pkgconfig_2.0.3        
-    [100] gtable_0.3.6            timeDate_4041.110       blob_1.2.4             
-    [103] S7_0.2.0                XVector_0.44.0          shadowtext_0.1.4       
-    [106] htmltools_0.5.8.1       fgsea_1.30.0            clue_0.3-65            
-    [109] scales_1.4.0            Biobase_2.64.0          png_0.1-8              
-    [112] gower_1.0.1             ggfun_0.1.6             knitr_1.49             
-    [115] rstudioapi_0.16.0       tzdb_0.4.0              reshape2_1.4.4         
-    [118] rjson_0.2.23            checkmate_2.3.2         org.Hs.eg.db_3.19.1    
-    [121] cachem_1.1.0            GlobalOptions_0.1.2     parallel_4.4.1         
-    [124] foreign_0.8-86          AnnotationDbi_1.66.0    pillar_1.10.1          
-    [127] vctrs_0.6.5             xtable_1.8-4            cluster_2.1.6          
-    [130] htmlTable_2.4.3         evaluate_1.0.1          cli_3.6.3              
-    [133] locfit_1.5-9.10         compiler_4.4.1          rlang_1.1.4            
-    [136] crayon_1.5.3            future.apply_1.11.2     labeling_0.4.3         
-    [139] plyr_1.8.9              fs_1.6.6                stringi_1.8.4          
-    [142] viridisLite_0.4.2       Biostrings_2.72.1       lazyeval_0.2.2         
-    [145] GOSemSim_2.30.2         hms_1.1.3               bit64_4.0.5            
-    [148] future_1.34.0           KEGGREST_1.44.1         statmod_1.5.0          
-    [151] gridtext_0.1.5          igraph_2.0.3            memoise_2.0.1          
-    [154] ggtree_3.12.0           fastmatch_1.1-4         bit_4.0.5              
-    [157] ape_5.8                 gson_0.1.0             
+      [1] splines_4.5.1           ggplotify_0.1.3         R.oo_1.27.1            
+      [4] polyclip_1.10-7         hardhat_1.4.3           pROC_1.19.1            
+      [7] XML_3.99-0.25           rpart_4.1.24            lifecycle_1.0.5        
+     [10] rprojroot_2.1.1         edgeR_4.8.2             doParallel_1.0.17      
+     [13] vroom_1.7.1             globals_0.19.1          MASS_7.3-65            
+     [16] backports_1.5.1         magrittr_2.0.5          rmarkdown_2.32         
+     [19] yaml_2.3.12             otel_0.2.0              ggtangle_0.1.3         
+     [22] cowplot_1.2.0           DBI_1.3.0               RColorBrewer_1.1-3     
+     [25] R.utils_2.13.0          BiocGenerics_0.56.0     yulab.utils_0.2.5      
+     [28] nnet_7.3-20             tweenr_2.0.3            rappdirs_0.3.4         
+     [31] ipred_0.9-16            lava_1.9.3              gdtools_0.5.1          
+     [34] circlize_0.4.18         IRanges_2.44.0          S4Vectors_0.48.1       
+     [37] enrichplot_1.30.5       listenv_1.0.0           tidytree_0.4.8         
+     [40] parallelly_1.48.0       annotate_1.88.0         commonmark_2.0.0       
+     [43] codetools_0.2-20        xml2_1.6.0              ggtext_0.2.0           
+     [46] DOSE_4.4.0              ggforce_0.5.0           tidyselect_1.2.1       
+     [49] shape_1.4.6.1           aplot_0.3.2             farver_2.1.2           
+     [52] viridis_0.6.5           matrixStats_1.5.0       stats4_4.5.1           
+     [55] base64enc_0.1-6         Seqinfo_1.0.0           jsonlite_2.0.0         
+     [58] GetoptLong_1.1.1        tidygraph_1.3.1         Formula_1.2-6          
+     [61] survival_3.8-3          iterators_1.0.14        systemfonts_1.3.2      
+     [64] foreach_1.5.2           tools_4.5.1             ggnewscale_0.5.2       
+     [67] ragg_1.5.2              treeio_1.34.0           Rcpp_1.1.2             
+     [70] glue_1.8.1              prodlim_2026.03.11      gridExtra_2.3.1        
+     [73] here_1.0.2              xfun_0.61               qvalue_2.42.0          
+     [76] MatrixGenerics_1.22.0   withr_3.0.3             fastmap_1.2.0          
+     [79] litedown_0.11           digest_0.6.39           timechange_0.4.0       
+     [82] R6_2.6.1                gridGraphics_0.5-1      textshaping_1.0.5      
+     [85] colorspace_2.1-3        GO.db_3.22.0            markdown_2.0           
+     [88] RSQLite_3.53.3          R.methodsS3_1.8.2       generics_0.1.4         
+     [91] fontLiberation_0.1.0    data.table_1.18.6.1     recipes_1.4.0          
+     [94] class_7.3-23            prettyunits_1.2.0       graphlayouts_1.2.5     
+     [97] httr_1.4.9              htmlwidgets_1.6.4       scatterpie_0.2.6       
+    [100] ModelMetrics_1.2.2.2    pkgconfig_2.0.3         gtable_0.3.6           
+    [103] timeDate_4052.112       blob_1.3.0              S7_0.2.2               
+    [106] XVector_0.50.0          htmltools_0.5.9         fontBitstreamVera_0.1.1
+    [109] fgsea_1.36.2            clue_0.3-68             scales_1.4.0           
+    [112] Biobase_2.70.0          png_0.1-9               gower_1.0.2            
+    [115] ggfun_0.2.1             knitr_1.52              rstudioapi_0.19.0      
+    [118] tzdb_0.5.0              reshape2_1.4.5          rjson_0.2.23           
+    [121] checkmate_2.3.4         org.Hs.eg.db_3.22.0     cachem_1.1.0           
+    [124] GlobalOptions_0.1.4     parallel_4.5.1          foreign_0.8-90         
+    [127] AnnotationDbi_1.72.0    pillar_1.11.1           vctrs_0.7.3            
+    [130] tidydr_0.0.6            xtable_1.8-8            cluster_2.1.8.3        
+    [133] htmlTable_2.5.0         evaluate_1.0.5          cli_3.6.6              
+    [136] locfit_1.5-9.12         compiler_4.5.1          rlang_1.3.0            
+    [139] crayon_1.5.3            future.apply_1.20.2     labeling_0.4.3         
+    [142] plyr_1.8.9              fs_2.1.0                ggiraph_0.9.6          
+    [145] stringi_1.8.9           viridisLite_0.4.3       Biostrings_2.78.0      
+    [148] lazyeval_0.2.3          GOSemSim_2.36.0         fontquiver_0.2.1       
+    [151] hms_1.1.4               future_1.76.0           bit64_4.8.6            
+    [154] KEGGREST_1.50.0         statmod_1.5.2           gridtext_0.1.6         
+    [157] igraph_2.3.4            memoise_2.0.1           ggtree_4.0.5           
+    [160] fastmatch_1.1-8         bit_4.6.0               ape_5.8-1              
+    [163] gson_0.2.1
+

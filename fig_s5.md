@@ -191,7 +191,7 @@ figure_s10 <- ggpubr::ggarrange(
 )
 
 figure_s10_file <- file.path(
-  fig_s10_output_dir,
+  fig_s5_output_dir,
   "figure_S05_flow_gating_scatter_plot_montage.png"
 )
 
@@ -214,19 +214,17 @@ knitr::include_graphics(figure_s10_file)
 sessionInfo()
 ```
 
-    R version 4.4.1 (2024-06-14 ucrt)
+    R version 4.5.1 (2025-06-13 ucrt)
     Platform: x86_64-w64-mingw32/x64
-    Running under: Windows 11 x64 (build 22631)
+    Running under: Windows 11 x64 (build 26100)
 
     Matrix products: default
-
+      LAPACK version 3.12.1
 
     locale:
-    [1] LC_COLLATE=English_United States.utf8 
-    [2] LC_CTYPE=English_United States.utf8   
-    [3] LC_MONETARY=English_United States.utf8
-    [4] LC_NUMERIC=C                          
-    [5] LC_TIME=English_United States.utf8    
+    [1] LC_COLLATE=C                        LC_CTYPE=English_United States.utf8
+    [3] LC_MONETARY=C                       LC_NUMERIC=C                       
+    [5] LC_TIME=C                          
 
     time zone: America/Los_Angeles
     tzcode source: internal
@@ -236,38 +234,47 @@ sessionInfo()
     [8] base     
 
     other attached packages:
-     [1] SingleCellExperiment_1.26.0 ragg_1.3.2                 
-     [3] here_1.0.1                  SummarizedExperiment_1.34.0
-     [5] Biobase_2.64.0              GenomicRanges_1.56.1       
-     [7] GenomeInfoDb_1.40.1         IRanges_2.38.1             
-     [9] S4Vectors_0.42.1            BiocGenerics_0.50.0        
-    [11] MatrixGenerics_1.16.0       matrixStats_1.4.1          
-    [13] ggpubr_0.6.0                lubridate_1.9.3            
-    [15] forcats_1.0.0               stringr_1.5.1              
-    [17] dplyr_1.1.4                 purrr_1.0.2                
-    [19] readr_2.1.5                 tidyr_1.3.1                
-    [21] tibble_3.2.1                ggplot2_4.0.0              
+     [1] ragg_1.5.2                  here_1.0.2                 
+     [3] SummarizedExperiment_1.40.0 Biobase_2.70.0             
+     [5] GenomicRanges_1.62.1        Seqinfo_1.0.0              
+     [7] IRanges_2.44.0              S4Vectors_0.48.1           
+     [9] BiocGenerics_0.56.0         generics_0.1.4             
+    [11] MatrixGenerics_1.22.0       matrixStats_1.5.0          
+    [13] ggpubr_1.0.0                lubridate_1.9.5            
+    [15] forcats_1.0.1               stringr_1.6.0              
+    [17] dplyr_1.2.1                 purrr_1.2.2                
+    [19] readr_2.2.0                 tidyr_1.3.2                
+    [21] tibble_3.3.1                ggplot2_4.0.3              
     [23] tidyverse_2.0.0            
 
     loaded via a namespace (and not attached):
-     [1] gtable_0.3.6            xfun_0.48               rstatix_0.7.2          
-     [4] lattice_0.22-6          tzdb_0.4.0              vctrs_0.6.5            
-     [7] tools_4.4.1             generics_0.1.3          pacman_0.5.1           
-    [10] pkgconfig_2.0.3         Matrix_1.7-0            RColorBrewer_1.1-3     
-    [13] S7_0.2.0                lifecycle_1.0.4         GenomeInfoDbData_1.2.12
-    [16] compiler_4.4.1          farver_2.1.2            textshaping_0.4.0      
-    [19] carData_3.0-5           htmltools_0.5.8.1       yaml_2.3.10            
-    [22] pillar_1.10.1           car_3.1-2               crayon_1.5.3           
-    [25] MASS_7.3-60.2           DelayedArray_0.30.1     abind_1.4-5            
-    [28] tidyselect_1.2.1        digest_0.6.37           stringi_1.8.4          
-    [31] labeling_0.4.3          cowplot_1.1.3           rprojroot_2.0.4        
-    [34] fastmap_1.2.0           grid_4.4.1              SparseArray_1.4.8      
-    [37] cli_3.6.3               magrittr_2.0.3          S4Arrays_1.4.1         
-    [40] broom_1.0.6             withr_3.0.2             scales_1.4.0           
-    [43] UCSC.utils_1.0.0        backports_1.5.0         timechange_0.3.0       
-    [46] rmarkdown_2.29          XVector_0.44.0          httr_1.4.7             
-    [49] gridExtra_2.3           ggsignif_0.6.4          png_0.1-8              
-    [52] hms_1.1.3               evaluate_1.0.1          knitr_1.49             
-    [55] viridisLite_0.4.2       rlang_1.1.4             isoband_0.2.7          
-    [58] glue_1.8.0              jsonlite_1.8.9          R6_2.5.1               
-    [61] systemfonts_1.1.0       zlibbioc_1.50.0        
+     [1] tidyselect_1.2.1            viridisLite_0.4.3          
+     [3] farver_2.1.2                S7_0.2.2                   
+     [5] fastmap_1.2.0               SingleCellExperiment_1.32.0
+     [7] pacman_0.5.1                digest_0.6.39              
+     [9] timechange_0.4.0            lifecycle_1.0.5            
+    [11] magrittr_2.0.5              compiler_4.5.1             
+    [13] rlang_1.3.0                 tools_4.5.1                
+    [15] yaml_2.3.12                 knitr_1.52                 
+    [17] ggsignif_0.6.4              S4Arrays_1.10.1            
+    [19] labeling_0.4.3              DelayedArray_0.36.1        
+    [21] RColorBrewer_1.1-3          abind_1.4-8                
+    [23] withr_3.0.3                 grid_4.5.1                 
+    [25] scales_1.4.0                MASS_7.3-65                
+    [27] isoband_0.3.0               cli_3.6.6                  
+    [29] rmarkdown_2.32              otel_0.2.0                 
+    [31] tzdb_0.5.0                  XVector_0.50.0             
+    [33] vctrs_0.7.3                 Matrix_1.7-3               
+    [35] jsonlite_2.0.0              carData_3.0-6              
+    [37] car_3.1-5                   hms_1.1.4                  
+    [39] rstatix_1.1.0               Formula_1.2-6              
+    [41] systemfonts_1.3.2           glue_1.8.1                 
+    [43] cowplot_1.2.0               stringi_1.8.9              
+    [45] gtable_0.3.6                pillar_1.11.1              
+    [47] htmltools_0.5.9             R6_2.6.1                   
+    [49] textshaping_1.0.5           rprojroot_2.1.1            
+    [51] evaluate_1.0.5              lattice_0.22-7             
+    [53] png_0.1-9                   backports_1.5.1            
+    [55] broom_1.0.13                gridExtra_2.3.1            
+    [57] SparseArray_1.10.10         xfun_0.61                  
+    [59] pkgconfig_2.0.3            
