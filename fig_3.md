@@ -789,16 +789,9 @@ prep_annot <- function(stats_df, feats) {
         symptom_corr_star_nominal_vec[comb_col],
         ""
       ),
-      symptom_corr_star = if_else(
-        symptom_corr_star_fdr != "",
-        symptom_corr_star_fdr,
-        symptom_corr_star_nominal
-      ),
-      symptom_corr_star_color = if_else(
-        symptom_corr_star_fdr != "",
-        "black",
-        "grey40"
-      ),
+      # Accepted figure: annotate only BH-adjusted symptom correlations.
+      symptom_corr_star = symptom_corr_star_fdr,
+      symptom_corr_star_color = "black",
       Sig_color = replace_na(Sig_color, "grey90")
     )
 }
@@ -943,17 +936,23 @@ decorate_stars <- function(
 }
 
 draw_community_heatmap <- function() {
+  # Keep the heatmap at its established width; the extra right margin gives
+  # the keys room to move toward the annotations without clipping labels.
+  grid.newpage()
+  pushViewport(viewport(x=unit(0,"npc"),width=unit(4.5,"in"),just="left"))
+  on.exit(upViewport(0),add=TRUE)
   ht_drawn <- draw(
     ht,
+    newpage = FALSE,
     show_heatmap_legend = FALSE,
     show_annotation_legend = FALSE,
-    padding = unit(c(top = 0.5, bottom = 0.5, left = 0.5, right = 0.5), "mm")
+    padding = unit(c(28, 0.5, 0.5, 0.5), "mm")
   )
   
   draw(
     lgd_all,
-    x = unit(1, "npc") - unit(-0.5, "mm"),
-    y = unit(0, "npc") + unit(1, "mm"),
+    x = unit(1, "npc") + unit(3, "mm"),
+    y = unit(0, "npc") + unit(16, "mm"),
     just = c("right", "bottom")
   )
   
@@ -989,7 +988,7 @@ draw_community_heatmap <- function() {
 
 community_heatmap_png <- here::here("fig_3_files", "figure_03b_protein_metabolite_community_heatmap.png")
 
-agg_png(community_heatmap_png, width = 4.5, height = 9, units = "in", res = 300, scaling = 1)
+agg_png(community_heatmap_png, width = 4.65, height = 10.2, units = "in", res = 300, scaling = 1)
 draw_community_heatmap()
 dev.off()
 ```
